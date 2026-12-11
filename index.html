@@ -1,0 +1,1649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="TailGuard Agent — a safety-first screener for Solana long-tail tokens. Live CoinGecko/GeckoTerminal pool data, a transparent 5-factor risk score, mint/freeze authority and holder-concentration caps, and explained Watch / Caution / Avoid verdicts. Read-only, no trades." />
+<meta property="og:title" content="TailGuard Agent — Solana long-tail safety screener" />
+<meta property="og:description" content="Live Solana pool data by CoinGecko, scored transparently with authority and holder safety caps. Watch / Caution / Avoid, with reasons. Not financial advice." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agungwidodo42.github.io/tailguard-agent/" />
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239945ff'/%3E%3Cstop offset='.55' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%2314f195'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='%23060a18'/%3E%3Cpath d='M600 90 760 150v140c0 110-72 190-160 240C512 480 440 400 440 290V150Z' fill='url(%23g)'/%3E%3Cpath d='m520 310 58 58 108-118' fill='none' stroke='%2306140c' stroke-width='42' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://pro-api.coingecko.com https://api.geckoterminal.com; img-src 'self' data: https:; base-uri 'self'; form-action 'self'" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239945ff'/%3E%3Cstop offset='.55' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%2314f195'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4 54 12v18c0 14-9.4 24.6-22 30C19.4 54.6 10 44 10 30V12Z' fill='url(%23g)'/%3E%3Cpath d='m22 32 7 7 13-14' fill='none' stroke='%2306140c' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<title>TailGuard Agent — Solana long-tail safety screener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+:root{--bg:#060a18;--bg-2:#0a1024;--panel:rgba(18,26,52,.62);--line:rgba(148,163,255,.16);--line-strong:rgba(148,163,255,.3);--ink:#eef1ff;--ink-2:#b9c2e4;--ink-3:#8a95bd;--purple:#9945ff;--green:#14f195;--green-dim:rgba(20,241,149,.14);--amber:#ffb84d;--amber-dim:rgba(255,184,77,.13);--red:#ff5d73;--red-dim:rgba(255,93,115,.13);--grad:linear-gradient(92deg,#9945ff,#5b8cff 48%,#14f195);--radius:18px;--font-d:"Sora",system-ui,sans-serif;--font-b:"Manrope",system-ui,sans-serif;--font-m:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,rgba(153,69,255,.2),transparent 60%),radial-gradient(900px 480px at -10% 12%,rgba(20,241,149,.1),transparent 55%),linear-gradient(180deg,var(--bg-2),var(--bg) 340px);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:#9fd8ff}:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.topnav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(6,10,24,.78);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:6px;min-height:54px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px}
+.topnav nav{display:flex;gap:2px;flex-wrap:wrap}
+.topnav nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.9rem;padding:7px 11px;border-radius:10px;min-height:36px;display:inline-flex;align-items:center}
+.topnav nav a:hover{color:var(--ink);background:rgba(148,163,255,.08)}
+.mode-pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-m);font-size:.76rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);white-space:nowrap}
+.mode-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex:none}
+.mode-pill.live .dot{background:var(--green);box-shadow:0 0 10px rgba(20,241,149,.8)}
+.mode-pill.live{color:var(--green);border-color:rgba(20,241,149,.4)}
+@media(max-width:640px){.topnav nav a{font-size:.82rem;padding:6px 8px}.hide-sm{display:none!important}.mode-pill{font-size:.7rem;padding:5px 9px}}
+.hero{padding:48px 0 24px}
+.hero h1{font-family:var(--font-d);font-weight:800;letter-spacing:-.02em;font-size:clamp(2.3rem,6vw,4rem);line-height:1.04;margin:0 0 14px}
+.hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:clamp(1.02rem,2.2vw,1.2rem);color:var(--ink-2);max-width:740px;margin:0 0 22px}
+.hero p.lede strong{color:var(--ink)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.hero-stats .stat b{display:block;font-family:var(--font-d);font-size:1.3rem}
+.hero-stats .stat span{color:var(--ink-3);font-size:.85rem;font-weight:600}
+.btn{appearance:none;border:1px solid var(--line-strong);cursor:pointer;background:var(--panel);color:var(--ink);font-family:var(--font-b);font-weight:700;font-size:.92rem;padding:10px 18px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
+.btn:hover{border-color:rgba(20,241,149,.55)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--grad);color:#04140c;border:none}.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{min-height:38px;padding:7px 13px;font-size:.85rem;border-radius:10px}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+section{padding:24px 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2{font-family:var(--font-d);font-size:1.5rem;font-weight:700;margin:0;letter-spacing:-.01em}
+.sec-head p{margin:0;color:var(--ink-3);font-size:.94rem;max-width:660px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+label.f-label{display:block;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin-bottom:7px}
+input[type="text"],input[type="password"],input[type="number"],input[type="search"],select,textarea{width:100%;background:rgba(6,10,24,.65);border:1px solid var(--line-strong);color:var(--ink);border-radius:11px;padding:10px 13px;font-family:var(--font-b);font-size:.95rem;min-height:44px}
+input[type="range"]{width:100%;accent-color:var(--green);min-height:32px}
+textarea{min-height:64px;resize:vertical}
+.hint{font-size:.84rem;color:var(--ink-3);margin-top:8px}
+.hint code,code.mono{font-family:var(--font-m);font-size:.82em;background:rgba(148,163,255,.12);padding:1px 6px;border-radius:6px;word-break:break-all}
+.status-line{font-size:.9rem;margin-top:12px;min-height:1.3em}
+.status-line.ok{color:var(--green)}.status-line.err{color:var(--red)}.status-line.warn{color:var(--amber)}
+.banner{border-radius:14px;padding:14px 18px;font-size:.93rem;font-weight:600;border:1px solid;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start}
+.banner.sample,.banner.stale{background:var(--amber-dim);border-color:rgba(255,184,77,.45);color:#ffd9a0}
+body.drawer-open{overflow:hidden}
+.banner.live{background:var(--green-dim);border-color:rgba(20,241,149,.4);color:#a9f5d2}
+.banner svg{flex:none;margin-top:2px}
+.summary-strip{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.summary-strip .s{flex:1 1 130px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:rgba(6,10,24,.4)}
+.summary-strip .s b{display:block;font-family:var(--font-d);font-size:1.45rem;line-height:1.1}
+.summary-strip .s span{color:var(--ink-3);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.summary-strip .s.watch b{color:var(--green)}.summary-strip .s.caution b{color:var(--amber)}.summary-strip .s.avoid b{color:var(--red)}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.controls{grid-template-columns:1fr 1fr}}@media(max-width:560px){.controls{grid-template-columns:1fr}}
+.seg{display:flex;background:rgba(6,10,24,.65);border:1px solid var(--line-strong);border-radius:11px;padding:4px;gap:4px}
+.seg button{flex:1;appearance:none;border:none;background:transparent;color:var(--ink-2);font-family:var(--font-b);font-weight:700;font-size:.85rem;border-radius:8px;padding:8px 6px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed="true"]{background:rgba(153,69,255,.28);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(153,69,255,.55)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{appearance:none;cursor:pointer;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);font-family:var(--font-b);font-weight:700;font-size:.9rem;border-radius:999px;padding:9px 18px;min-height:42px}
+.tabs button[aria-pressed="true"]{background:var(--grad);color:#04140c;border:none}
+.range-val{font-family:var(--font-m);color:var(--green);font-weight:600}
+.pool-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:start}
+@media(max-width:400px){.pool-grid{grid-template-columns:1fr}}
+.pool-card{display:flex;flex-direction:column;gap:11px;padding:20px}
+.pool-top{display:flex;align-items:flex-start;gap:12px}.pool-id{min-width:0;flex:1}
+.pool-name{font-family:var(--font-d);font-weight:700;font-size:1.06rem;line-height:1.25;word-break:break-word}
+.pool-meta{color:var(--ink-3);font-size:.82rem;font-weight:600;margin-top:2px}
+.badge{flex:none;font-family:var(--font-d);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;border:1px solid;letter-spacing:.02em}
+.badge.watch{color:var(--green);background:var(--green-dim);border-color:rgba(20,241,149,.5)}
+.badge.caution{color:var(--amber);background:var(--amber-dim);border-color:rgba(255,184,77,.5)}
+.badge.avoid{color:var(--red);background:var(--red-dim);border-color:rgba(255,93,115,.5)}
+.score-row{display:flex;align-items:center;gap:12px}
+.score-num{font-family:var(--font-m);font-size:1.5rem;font-weight:600;line-height:1}
+.score-num small{font-size:.8rem;color:var(--ink-3)}
+.score-bar{flex:1;height:8px;border-radius:99px;background:rgba(148,163,255,.14);overflow:hidden}
+.score-fill{height:100%;border-radius:99px;background:var(--grad)}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.metrics .m span{display:block;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.metrics .m b{font-family:var(--font-m);font-weight:600;font-size:.98rem}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.parts{display:flex;flex-wrap:wrap;gap:6px}
+.part-chip{font-family:var(--font-m);font-size:.72rem;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:rgba(6,10,24,.4)}
+.part-chip.good{color:var(--green);border-color:rgba(20,241,149,.45)}
+.part-chip.bad{color:#ffb3bd;border-color:rgba(255,93,115,.5);background:var(--red-dim)}
+.part-chip.warn{color:#ffd9a0;border-color:rgba(255,184,77,.5)}
+.reasons{margin:0;padding-left:18px;font-size:.88rem;color:var(--ink-2)}
+.reasons li{margin:2px 0}
+details.more summary{cursor:pointer;font-weight:700;font-size:.86rem;color:#9fd8ff;padding:6px 0;min-height:36px}
+.flags{display:flex;flex-direction:column;gap:6px}
+.flag{font-size:.85rem;font-weight:600;color:#ffb3bd;background:var(--red-dim);border:1px solid rgba(255,93,115,.35);border-radius:10px;padding:7px 11px}
+.pool-actions{display:flex;gap:8px;flex-wrap:wrap}
+.link-row{display:flex;gap:6px;flex-wrap:wrap}
+.link-row a,.link-row button{font-size:.8rem;font-weight:700;color:#9fd8ff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(6,10,24,.4);cursor:pointer;font-family:var(--font-b);min-height:34px;display:inline-flex;align-items:center}
+.link-row a:hover,.link-row button:hover{border-color:rgba(20,241,149,.55);color:var(--ink)}
+.empty-state{border:1px dashed var(--line-strong);border-radius:var(--radius);padding:34px 24px;text-align:center;color:var(--ink-2)}
+.empty-state h3{font-family:var(--font-d);color:var(--ink);margin:0 0 8px}
+.empty-state p{margin:0 auto 14px;max-width:520px;font-size:.94rem}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.formula-cell{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(6,10,24,.35)}
+.formula-cell h3{font-family:var(--font-d);font-size:.98rem;margin:0 0 4px}
+.formula-cell .pts{font-family:var(--font-m);color:var(--green);font-weight:600;font-size:.85rem}
+.formula-cell p{margin:8px 0 0;font-size:.86rem;color:var(--ink-2)}
+.thresholds{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.thresholds .t{font-size:.88rem;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:8px 13px;background:rgba(6,10,24,.35)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(3,5,12,.66);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,94vw);z-index:61;background:#0b1128;border-left:1px solid var(--line-strong);transform:translateX(102%);transition:transform .24s;overflow-y:auto;padding:24px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.drawer-open .drawer{transform:translateX(0)}
+body.drawer-open .drawer-backdrop{opacity:1;pointer-events:auto}
+.drawer h2{font-family:var(--font-d);font-size:1.3rem;margin:0 30px 4px 0;word-break:break-word}
+.drawer .close-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);cursor:pointer;font-size:1.1rem}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.kv span{color:var(--ink-3);font-weight:600;flex:none}
+.kv b{font-family:var(--font-m);font-weight:500;text-align:right;word-break:break-all}
+.kv b.bad{color:var(--red)}.kv b.good{color:var(--green)}
+.log-item{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(6,10,24,.35);margin-bottom:12px}
+.log-item .li-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.log-item .li-name{font-family:var(--font-d);font-weight:700}
+.log-item time{color:var(--ink-3);font-size:.8rem;font-family:var(--font-m);margin-left:auto}
+.log-item .li-row{display:grid;grid-template-columns:130px 1fr auto;gap:10px;margin-top:12px;align-items:start}
+@media(max-width:560px){.log-item .li-row{grid-template-columns:1fr}}
+.sim-row{display:grid;grid-template-columns:1.2fr 2fr 110px 44px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.sim-row{grid-template-columns:1fr 90px 40px}.sim-row .sim-slider{grid-column:1/-1;order:3}}
+.sim-row .s-name{font-weight:700;font-size:.94rem}
+.sim-row .s-amt{font-family:var(--font-m);text-align:right;font-weight:600}
+.sim-row .s-amt span{display:block;font-size:.78rem;color:var(--ink-3)}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);cursor:pointer;font-size:1rem;flex:none}
+.icon-btn:hover{color:var(--red);border-color:var(--red)}
+.warn-box{border-radius:12px;padding:12px 15px;font-size:.9rem;font-weight:600;margin-top:12px;border:1px solid}
+.warn-box.red{background:var(--red-dim);border-color:rgba(255,93,115,.4);color:#ffc2ca}
+.warn-box.amber{background:var(--amber-dim);border-color:rgba(255,184,77,.4);color:#ffd9a0}
+.warn-box.green{background:var(--green-dim);border-color:rgba(20,241,149,.35);color:#a9f5d2}
+.wallet-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.wallet-row .w-sym{font-weight:700}
+.wallet-row .w-val{font-family:var(--font-m);text-align:right}
+.wallet-row .w-val span{display:block;color:var(--ink-3);font-size:.8rem}
+.shortlist-item{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.shortlist-item:last-child{border-bottom:none}
+.shortlist-item .sl-main{flex:1;min-width:0}
+.shortlist-item .sl-name{font-family:var(--font-d);font-weight:700;word-break:break-word}
+.shortlist-item .sl-why{font-size:.87rem;color:var(--ink-2)}
+.plan{margin:10px 0 0;padding-left:20px;font-size:.9rem;color:var(--ink-2)}
+.plan li{margin:4px 0}
+details.connect summary{cursor:pointer;font-family:var(--font-d);font-weight:700;font-size:1.05rem;padding:4px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--ink-3);font-size:.88rem}
+footer .attr{font-family:var(--font-d);font-weight:700;color:var(--ink-2)}
+.spinner{width:18px;height:18px;border-radius:50%;border:2px solid rgba(20,241,149,.25);border-top-color:var(--green);animation:spin .7s linear infinite;display:inline-block;vertical-align:-3px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.hero{padding:22px 0 6px}.hero h1{font-size:2rem;margin-bottom:8px}.hero p.lede{font-size:.95rem;line-height:1.45;margin-bottom:14px}.hero-cta{gap:8px}.hero-cta .btn{padding:9px 14px;font-size:.88rem}.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:16px}.hero-stats .stat b{font-size:1rem}.hero-stats .stat span{font-size:.76rem}section{padding:16px 0}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="topnav"><div class="wrap">
+<nav aria-label="Sections">
+<a href="#screener">Screener</a><a href="#agent">Agent shortlist</a><a href="#method" class="hide-sm">Score method</a><a href="#log">Decision log</a><a href="#simulator">Simulator</a><a href="#wallet" class="hide-sm">Wallet lookup</a>
+</nav>
+<span class="mode-pill" id="modePill"><span class="dot"></span><span id="modePillText">Loading live pools…</span></span>
+</div></div>
+
+<header class="hero"><div class="wrap">
+<h1>TailGuard <span class="grad">Agent</span></h1>
+<p class="lede">A safety-first screener for Solana's long tail. TailGuard reads <strong>live onchain pool data from CoinGecko</strong>, scores every pool on <strong>liquidity, turnover, age, price behaviour and GT score</strong>, caps the verdict when mint/freeze authority or holder concentration is dangerous, and explains every <strong>Watch / Caution / Avoid</strong> decision — so you never ape an illiquid token blind.</p>
+<div class="hero-cta">
+<a class="btn primary" href="#screener">Explore live pools</a>
+<a class="btn" href="#method">How the score works</a>
+</div>
+<div class="hero-stats">
+<div class="stat"><b>Live by default</b><span>CoinGecko / GeckoTerminal data</span></div>
+<div class="stat"><b>5-factor</b><span>transparent risk score</span></div>
+<div class="stat"><b>Safety caps</b><span>authority + holder checks</span></div>
+<div class="stat"><b>Read-only</b><span>no signatures, no trades</span></div>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="screener" aria-labelledby="screener-h">
+<div class="sec-head"><h2 id="screener-h">Pool screener</h2>
+<p>Real Solana pools, scored locally by the published formula. Filters, search and sorting apply instantly.</p></div>
+
+<div class="banner live" id="modeBanner" role="status">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.2" fill="currentColor"/></svg>
+<span id="modeBannerText">Loading live Solana pools from CoinGecko…</span>
+</div>
+
+<div class="summary-strip" id="summaryStrip" aria-live="polite">
+<div class="s"><b id="sumTotal">—</b><span>Pools shown</span></div>
+<div class="s watch"><b id="sumWatch">—</b><span>Watch</span></div>
+<div class="s caution"><b id="sumCaution">—</b><span>Caution</span></div>
+<div class="s avoid"><b id="sumAvoid">—</b><span>Avoid</span></div>
+<div class="s"><b id="sumMedian">—</b><span>Median score</span></div>
+</div>
+
+<div class="tabs" role="group" aria-label="Pool source">
+<button type="button" data-source="trending" aria-pressed="true">Trending</button>
+<button type="button" data-source="new" aria-pressed="false">New pools</button>
+<button type="button" data-source="top" aria-pressed="false" id="topTabBtn">Top pools</button>
+</div>
+
+<div class="card" style="margin-bottom:18px">
+<div class="controls">
+<div><label class="f-label" for="searchInput">Search</label>
+<input type="search" id="searchInput" placeholder="Name, symbol or address…" autocomplete="off" spellcheck="false" />
+<p class="hint">Filters the loaded pools instantly.</p></div>
+<div><label class="f-label" for="sortSelect">Sort by</label>
+<select id="sortSelect">
+<option value="score">TailGuard score</option>
+<option value="liquidity">Liquidity</option>
+<option value="volume">24h volume</option>
+<option value="newest">Newest pool</option>
+<option value="change">24h change</option>
+</select><p class="hint">Highest first, except newest.</p></div>
+<div><label class="f-label" for="minLiq">Min liquidity — <span class="range-val" id="minLiqVal">$10k</span></label>
+<input type="range" id="minLiq" min="0" max="7" step="1" value="2" />
+<p class="hint">Pools below this reserve are filtered out.</p></div>
+<div><label class="f-label" for="minVol">Min 24h volume — <span class="range-val" id="minVolVal">$10k</span></label>
+<input type="range" id="minVol" min="0" max="6" step="1" value="2" />
+<p class="hint">Dead pools with no trading are filtered out.</p></div>
+<div><label class="f-label" for="maxAge">Max pool age — <span class="range-val" id="maxAgeVal">30 days</span></label>
+<input type="range" id="maxAge" min="0" max="5" step="1" value="3" />
+<p class="hint">Focus the scan on fresher long-tail pools.</p></div>
+<div><label class="f-label" id="riskLabel">Risk appetite</label>
+<div class="seg" role="group" aria-labelledby="riskLabel">
+<button type="button" data-risk="conservative" aria-pressed="false">Conservative</button>
+<button type="button" data-risk="balanced" aria-pressed="true">Balanced</button>
+<button type="button" data-risk="aggressive" aria-pressed="false">Aggressive</button>
+</div><p class="hint">Shifts the Watch / Avoid thresholds. Safety caps always apply.</p></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
+<button class="btn primary" id="refreshBtn" type="button">Refresh pools</button>
+<button class="btn" id="verifyBtn" type="button">Verify top candidates (authority + holders)</button>
+<button class="btn" type="button" data-reset-filters>Reset filters</button>
+<span class="status-line" id="feedStatus" role="status" aria-live="polite" style="margin-top:0"></span>
+</div>
+</div>
+
+<p class="hint" id="filterCount" aria-live="polite" style="margin:0 0 12px">Loading pools…</p>
+<div id="poolArea">
+<div class="pool-grid" id="poolGrid"></div>
+<div class="empty-state" id="poolEmpty" hidden>
+<h3 id="poolEmptyTitle">No pools match these filters</h3>
+<p id="poolEmptyText">Try lowering the minimum liquidity or volume, widening the maximum pool age, or clearing the search.</p>
+<button class="btn primary" type="button" data-reset-filters>Reset filters</button>
+</div>
+</div>
+<p class="hint" style="margin-top:14px" id="attributionLine">Data by CoinGecko.</p>
+</section>
+
+<section id="connect" aria-labelledby="connect-h">
+<details class="card connect" id="connectDetails">
+<summary id="connect-h">Optional: connect a CoinGecko Pro key (megafilter + wallet lookup)</summary>
+<p class="hint" style="margin-top:10px">Live pools above need no key — they come from CoinGecko's public GeckoTerminal API. A Pro key additionally unlocks the <strong>megafilter</strong> scan and <strong>wallet balance lookup</strong>. The key is validated with CoinGecko's <code class="mono">/ping</code> before anything switches, kept only in this tab's session storage, and sent only to <code class="mono">pro-api.coingecko.com</code>. It is never embedded in this page.</p>
+<div class="grid-2" style="margin-top:14px">
+<div><label class="f-label" for="apiKeyInput">CoinGecko Pro API key</label>
+<input type="password" id="apiKeyInput" autocomplete="off" spellcheck="false" placeholder="CG-…" />
+<p class="hint">Get a key at <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">coingecko.com/en/api</a>.</p></div>
+<div><label class="f-label" id="keyActionsLabel">Actions</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap" role="group" aria-labelledby="keyActionsLabel">
+<button class="btn primary" id="saveKeyBtn" type="button">Validate key &amp; enable Pro</button>
+<button class="btn danger" id="clearKeyBtn" type="button">Remove key</button>
+</div>
+<p class="status-line" id="keyStatus" role="status" aria-live="polite"></p></div>
+</div>
+</details>
+</section>
+
+<section id="agent" aria-labelledby="agent-h">
+<div class="sec-head"><h2 id="agent-h">Agent shortlist &amp; action plan</h2>
+<p>The agent loop: shortlist from the current scan, verify safety, rescan later to see what changed, and export a digest.</p></div>
+<div class="grid-2">
+<div class="card"><h3 style="font-family:var(--font-d);margin:0 0 6px">Top Watch candidates</h3>
+<div id="shortlistWatch"><p class="hint">Waiting for the first scan…</p></div></div>
+<div class="card"><h3 style="font-family:var(--font-d);margin:0 0 6px">Top Avoid — stay away</h3>
+<div id="shortlistAvoid"><p class="hint">Waiting for the first scan…</p></div></div>
+</div>
+<div class="card" style="margin-top:18px">
+<h3 style="font-family:var(--font-d);margin:0 0 4px">Action plan</h3>
+<ol class="plan">
+<li><strong>Verify before trusting:</strong> top candidates are auto-verified after each live load; run “Verify top candidates” for more. Only fully verified pools enter Top Watch — “Watch (unverified)” is not a green light.</li>
+<li><strong>Log your verdict</strong> on anything you might act on, with your own reasoning — future you will thank present you.</li>
+<li><strong>Paper-trade first:</strong> add Watch pools to the $1,000 simulator and watch entry-price performance before risking real funds.</li>
+<li><strong>Rescan:</strong> come back and hit “Rescan &amp; compare” — score or verdict drops are an early warning to exit a watchlist idea.</li>
+<li><strong>Never chase Avoid pools</strong> because they are pumping; that pump is usually someone else's exit liquidity.</li>
+</ol>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn primary" id="rescanBtn" type="button">Rescan &amp; compare with last scan</button>
+<button class="btn" id="copyDigestBtn" type="button">Copy digest</button>
+<button class="btn" id="downloadDigestBtn" type="button">Download digest .md</button>
+</div>
+<p class="status-line" id="agentStatus" role="status" aria-live="polite"></p>
+<div id="rescanResults"></div>
+</div>
+</section>
+
+<section id="method" aria-labelledby="method-h">
+<div class="sec-head"><h2 id="method-h">How the TailGuard score works</h2>
+<p>No black box. A fixed, published formula — same factors, same weights, every pool — plus hard safety caps.</p></div>
+<div class="card"><div class="formula-grid">
+<div class="formula-cell"><h3>Liquidity depth</h3><span class="pts">0–30 pts</span>
+<p>Reserve in USD, tiered: ≥$1M → 30 · ≥$500k → 26 · ≥$250k → 22 · ≥$100k → 18 · ≥$50k → 13 · ≥$25k → 9 · ≥$10k → 5 · below → 2. Deep pools are harder to manipulate and cheaper to exit.</p></div>
+<div class="formula-cell"><h3>Turnover</h3><span class="pts">0–20 pts</span>
+<p>24h volume ÷ reserve: ≥1.0 → 20 · ≥0.5 → 16 · ≥0.25 → 12 · ≥0.1 → 8 · ≥0.03 → 4 · below → 1. Past 3× the reserve points fall back (8, then 4 past 5×): extreme churn looks like wash trading, not demand.</p></div>
+<div class="formula-cell"><h3>Pool age</h3><span class="pts">0–20 pts</span>
+<p>≥30d → 20 · ≥14d → 16 · ≥7d → 13 · ≥3d → 10 · ≥1d → 7 · ≥6h → 4 · ≥1h → 2 · below → 0. Most rugs happen in a pool's first hours.</p></div>
+<div class="formula-cell"><h3>Price stability</h3><span class="pts">0–15 pts</span>
+<p>Absolute 24h change: ≤10% → 15 · ≤25% → 12 · ≤50% → 9 · ≤100% → 6 · ≤200% → 3 · above → 0. A +400% candle is exit-liquidity risk, not strength.</p></div>
+<div class="formula-cell"><h3>GT score</h3><span class="pts">0–15 pts</span>
+<p>CoinGecko's GeckoTerminal score (0–100) × 0.15, from the pool feed or token info once verified. When unpublished, a neutral 7 pts is used and labelled — absence is never scored as safety.</p></div>
+<div class="formula-cell"><h3>Safety caps</h3><span class="pts">hard cap: Caution</span>
+<p>Once token info is fetched, a <strong>live mint authority</strong>, a <strong>live freeze authority</strong>, or <strong>top-10 holders above 50%</strong> caps the verdict at Caution no matter how high the score, and a CoinGecko <strong>honeypot flag forces Avoid</strong>. Authority is tri-state — live / revoked / <strong>unknown</strong> — and unknown is never shown as revoked. A Watch whose safety is not fully verified is labelled “Watch (unverified)” and kept out of the Top Watch shortlist; the top candidates are auto-verified after each live load.</p></div>
+<div class="formula-cell"><h3>Red flags</h3><span class="pts">always shown</span>
+<p>Reserve under $10k, age under 1 hour, |24h change| over 200%, FDV over 50× reserve, sell-heavy flow, or extreme churn all raise visible warnings independent of the score.</p></div>
+</div>
+<div class="thresholds">
+<span class="t"><span class="badge watch">Watch</span>&nbsp; score ≥ <b id="thWatch">70</b></span>
+<span class="t"><span class="badge caution">Caution</span>&nbsp; score <b id="thCautionRange">45–69</b> or safety-capped</span>
+<span class="t"><span class="badge avoid">Avoid</span>&nbsp; score &lt; <b id="thAvoid">45</b></span>
+<span class="t">Thresholds move with risk appetite; safety caps do not.</span>
+</div></div>
+</section>
+
+<section id="log" aria-labelledby="log-h">
+<div class="sec-head"><h2 id="log-h">Decision log</h2>
+<p>Record your own verdict and reasoning for any pool. Kept in this browser's local storage; export a copy any time.</p></div>
+<div class="card">
+<div id="logList"></div>
+<div class="empty-state" id="logEmpty"><h3>Nothing logged yet</h3>
+<p>Use the “Log verdict” button on any pool card to record your first decision.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn" id="copyLogBtn" type="button">Copy summary</button>
+<button class="btn" id="downloadLogBtn" type="button">Download .md</button>
+<button class="btn danger" id="clearLogBtn" type="button">Clear log</button>
+</div>
+<p class="status-line" id="logStatus" role="status" aria-live="polite"></p>
+</div>
+</section>
+
+<section id="simulator" aria-labelledby="sim-h">
+<div class="sec-head"><h2 id="sim-h">Paper watchlist simulator</h2>
+<p>A hypothetical $1,000 allocation with entry-price tracking. Saved in this browser; paper only — nothing is bought or signed.</p></div>
+<div class="card">
+<div id="simList"></div>
+<div class="empty-state" id="simEmpty"><h3>Watchlist is empty</h3>
+<p>Add pools with the “+ Simulate” button on a pool card. The entry price is recorded so you can see paper performance on later scans.</p></div>
+<div id="simSummary" hidden>
+<div class="kv"><span>Allocated</span><b id="simAllocated">$0 (0%)</b></div>
+<div class="kv"><span>Left as cash</span><b id="simCash">$1,000 (100%)</b></div>
+<div class="kv"><span>Paper P&amp;L vs entry</span><b id="simPnl">—</b></div>
+<div class="kv"><span>Per-pool cap</span><b>40% ($400)</b></div>
+<div id="simWarnings"></div>
+</div>
+</div>
+</section>
+
+<section id="wallet" aria-labelledby="wallet-h">
+<div class="sec-head"><h2 id="wallet-h">Wallet balance lookup</h2>
+<p>Paste any Solana address to see token balances via CoinGecko Pro. Read-only: no connection, no signature. Needs a validated Pro key (see the optional connect card above).</p></div>
+<div class="card">
+<label class="f-label" for="walletInput">Solana wallet address</label>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<input type="text" id="walletInput" placeholder="Paste a full base58 address (32–44 characters)" style="flex:1;min-width:240px" autocomplete="off" spellcheck="false" />
+<button class="btn primary" id="walletBtn" type="button">Look up balances</button>
+</div>
+<p class="status-line" id="walletStatus" role="status" aria-live="polite"></p>
+<div id="walletResults"></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p class="attr">Data by CoinGecko</p>
+<p>TailGuard Agent is a research tool built for the Superteam × CoinGecko “Long Tail” hackathon (Trading &amp; Financial Markets track). Live pools come from CoinGecko's GeckoTerminal API; a visitor-supplied Pro key additionally enables megafilter and wallet lookup. Scores are a transparent heuristic over public onchain data — <strong>not financial advice</strong>, not a guarantee of safety, and not a recommendation to buy any token. Long-tail Solana tokens are extremely volatile and can go to zero; always verify contracts on Solscan and do your own research. External links (Solscan, GeckoTerminal) open third-party sites; TailGuard itself never asks for a seed phrase or private key and never executes trades.</p>
+</div></footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+<button class="close-x" id="drawerClose" type="button" aria-label="Close token details">✕</button>
+<h2 id="drawerTitle">Token details</h2>
+<p class="hint" id="drawerSub" style="margin-top:0"></p>
+<div id="drawerBody"></div>
+</aside>
+<script>
+"use strict";
+/* TailGuard Agent — static client.
+   Default live data: CoinGecko GeckoTerminal public API (no key embedded).
+   Optional visitor Pro key: validated via /ping, sessionStorage only,
+   unlocks megafilter + wallet lookup. Sample pools only as an honest
+   fallback if live fetch fails. */
+var GT_BASE = "https://api.geckoterminal.com/api/v2";
+var PRO_BASE = "https://pro-api.coingecko.com/api/v3";
+var KEY_STORAGE = "tailguard.cgKey";
+var LOG_STORAGE = "tailguard.decisionLog.v1";
+var SIM_STORAGE = "tailguard.simulator.v1";
+var SCAN_STORAGE = "tailguard.lastScan.v1";
+var CACHE_STORAGE = "tailguard.poolCache.v1";
+var CACHE_TTL_MS = 90000;
+var REFRESH_DEBOUNCE_MS = 3000;
+var AUTO_VERIFY_COOLDOWN_MS = 45000;
+var FETCH_TIMEOUT_MS = 12000;
+var RENDER_LIMIT = 24;
+
+var state = {
+  key: "", mode: "public", /* public | pro | sample */
+  source: "trending",       /* trending | new | top */
+  risk: "balanced",
+  pools: [], loading: false, loadSeq: 0, lastLoadedAt: null, lastError: "",
+  stale: false, staleAt: null, staleSource: "", lastFetchAt: 0, loadPromise: null,
+  autoVerifyAt: 0, sourceFilters: null
+};
+try { state.key = sessionStorage.getItem(KEY_STORAGE) || ""; } catch (e) { state.key = ""; }
+if (state.key) state.mode = "pro";
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function fmtUsd(n) {
+  if (n == null || isNaN(n)) return "—";
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+  if (n >= 1e3) { var k = (n / 1e3).toFixed(1); return "$" + (k.slice(-2) === ".0" ? k.slice(0, -2) : k) + "k"; }
+  return "$" + Number(n).toFixed(2);
+}
+function fmtPrice(n) {
+  if (n == null || isNaN(n)) return "—";
+  if (n >= 1) return "$" + n.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  if (n >= 0.01) return "$" + n.toFixed(4);
+  return "$" + n.toPrecision(3);
+}
+function fmtPct(n) { return (n == null || isNaN(n)) ? "—" : (n >= 0 ? "+" : "") + n.toFixed(1) + "%"; }
+function fmtAge(hours) {
+  if (hours == null || isNaN(hours)) return "—";
+  if (hours < 1) return Math.max(1, Math.round(hours * 60)) + "m";
+  if (hours < 48) return hours.toFixed(hours < 10 ? 1 : 0) + "h";
+  return Math.round(hours / 24) + "d";
+}
+function shortAddr(a) { return a && a.length > 14 ? a.slice(0, 6) + "…" + a.slice(-6) : (a || "—"); }
+function isSolanaAddr(a) { return /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a || ""); }
+
+/* ---------- filters ---------- */
+var LIQ_STEPS = [0, 1000, 10000, 50000, 100000, 250000, 500000, 1000000];
+var SOURCE_DEFAULTS = {
+  trending: { minLiq: 2, minVol: 2, maxAge: 3 },
+  "new": { minLiq: 1, minVol: 1, maxAge: 3 },
+  top: { minLiq: 2, minVol: 2, maxAge: 3 }
+};
+state.sourceFilters = JSON.parse(JSON.stringify(SOURCE_DEFAULTS));
+var VOL_STEPS = [0, 1000, 10000, 50000, 100000, 500000, 1000000];
+var AGE_STEPS = [24, 72, 168, 720, 2160, 87600];
+var AGE_LABELS = ["24 hours", "3 days", "7 days", "30 days", "90 days", "Any age"];
+function currentFilters() {
+  return {
+    minLiq: LIQ_STEPS[Number($("minLiq").value)],
+    minVol: VOL_STEPS[Number($("minVol").value)],
+    maxAgeH: AGE_STEPS[Number($("maxAge").value)],
+    search: $("searchInput").value.trim().toLowerCase(),
+    sort: $("sortSelect").value
+  };
+}
+function passFilters(p, f) {
+  if (p.reserve < f.minLiq || p.volume24 < f.minVol || p.ageHours > f.maxAgeH) return false;
+  if (f.search) {
+    var hay = (p.name + " " + p.baseSymbol + " " + p.quoteSymbol + " " + p.dex + " " + p.tokenAddress + " " + p.poolAddress).toLowerCase();
+    if (hay.indexOf(f.search) === -1) return false;
+  }
+  return true;
+}
+
+/* ---------- scoring + safety caps ---------- */
+var THRESHOLDS = {
+  conservative: { watch: 78, avoid: 55 },
+  balanced: { watch: 70, avoid: 45 },
+  aggressive: { watch: 60, avoid: 32 }
+};
+function tier(value, table) {
+  for (var i = 0; i < table.length; i++) if (value >= table[i][0]) return table[i][1];
+  return table[table.length - 1][1];
+}
+function verdictLabel(v) { return v === "watch" ? "Watch" : (v === "caution" ? "Caution" : "Avoid"); }
+function safetyCapReasons(p) {
+  var caps = [];
+  if (!p.safety) return caps;
+  if (p.safety.mintActive) caps.push("live mint authority (new supply can still be created)");
+  if (p.safety.freezeActive) caps.push("live freeze authority (your tokens can be frozen)");
+  if (p.safety.top10 != null && p.safety.top10 > 50) caps.push("top-10 holders own " + p.safety.top10.toFixed(1) + "% (>50%)");
+  return caps;
+}
+function isHoneypot(p) { return !!(p.safety && p.safety.honeypot === "yes"); }
+function isSafetyVerified(p) {
+  return !!(p.safety && p.safety.mintKnown && p.safety.freezeKnown &&
+    p.safety.top10 != null && p.safety.honeypot && p.safety.honeypot !== "unknown");
+}
+function authorityText(known, active) { return !known ? "unknown (not reported)" : (active ? "LIVE" : "revoked/none"); }
+function badgeText(p, s) {
+  return verdictLabel(s.verdict) +
+    (s.honeypotForced ? " (honeypot)" : s.capped ? " (capped)" :
+     (s.verdict === "watch" && state.mode !== "sample" && !isSafetyVerified(p)) ? " (unverified)" : "");
+}
+function scorePool(p) {
+  var liq = tier(p.reserve, [[1e6,30],[5e5,26],[2.5e5,22],[1e5,18],[5e4,13],[2.5e4,9],[1e4,5],[-1,2]]);
+  var turnover = p.reserve > 0 ? p.volume24 / p.reserve : 0;
+  var turn = tier(turnover, [[1,20],[0.5,16],[0.25,12],[0.1,8],[0.03,4],[-1,1]]);
+  if (turnover > 5) turn = 4; else if (turnover > 3) turn = 8;
+  var age = tier(p.ageHours, [[720,20],[336,16],[168,13],[72,10],[24,7],[6,4],[1,2],[-1,0]]);
+  var absChg = Math.abs(p.change24 || 0);
+  var stab = tier(-absChg, [[-10,15],[-25,12],[-50,9],[-100,6],[-200,3],[-1e18,0]]);
+  var gtMissing = (p.gtScore == null || isNaN(p.gtScore));
+  var gt = gtMissing ? 7 : Math.round(p.gtScore * 0.15 * 10) / 10;
+  var total = Math.round(liq + turn + age + stab + gt);
+  var th = THRESHOLDS[state.risk];
+  var rawVerdict = total >= th.watch ? "watch" : (total < th.avoid ? "avoid" : "caution");
+  var verdict = rawVerdict;
+  var caps = safetyCapReasons(p);
+  var capped = false;
+  if (caps.length && verdict === "watch") { verdict = "caution"; capped = true; }
+  var honeypotForced = false;
+  if (isHoneypot(p) && verdict !== "avoid") { verdict = "avoid"; honeypotForced = true; capped = false; }
+
+  var reasons = [];
+  if (isHoneypot(p)) reasons.push(honeypotForced
+    ? "Honeypot flagged by CoinGecko (is_honeypot = yes) — verdict forced to Avoid regardless of score " + total + "."
+    : "Honeypot flagged by CoinGecko (is_honeypot = yes).");
+  if (capped) reasons.push("Safety cap applied: verdict held at Caution despite score " + total + " because of " + caps.join("; ") + ".");
+  else if (caps.length && !isHoneypot(p)) reasons.push("Safety risk present: " + caps.join("; ") + ".");
+  if (liq >= 22) reasons.push("Deep liquidity (" + fmtUsd(p.reserve) + " reserve) — easier exits, harder to manipulate.");
+  else if (liq >= 13) reasons.push("Moderate liquidity (" + fmtUsd(p.reserve) + " reserve).");
+  else reasons.push("Thin liquidity (" + fmtUsd(p.reserve) + " reserve) — small orders move the price.");
+  if (turnover > 3) reasons.push("Extreme churn: 24h volume is " + Math.round(turnover * 100) + "% of reserve — consistent with wash activity, so turnover points are reduced, not rewarded.");
+  else if (turnover >= 0.25) reasons.push("Healthy turnover: 24h volume is " + Math.round(turnover * 100) + "% of reserve.");
+  else if (turnover >= 0.03) reasons.push("Low turnover: 24h volume is only " + Math.max(1, Math.round(turnover * 100)) + "% of reserve.");
+  else reasons.push("Almost no trading relative to pool size — interest may be gone.");
+  if (p.ageHours >= 168) reasons.push("Pool has survived " + fmtAge(p.ageHours) + " — past the highest-risk window.");
+  else if (p.ageHours >= 24) reasons.push("Pool is " + fmtAge(p.ageHours) + " old — still young.");
+  else reasons.push("Pool is only " + fmtAge(p.ageHours) + " old — prime rug window.");
+  if (absChg <= 10) reasons.push("Price is calm over 24h (" + fmtPct(p.change24) + ").");
+  else if (absChg <= 50) reasons.push("Price moved " + fmtPct(p.change24) + " in 24h — elevated volatility.");
+  else reasons.push("Extreme 24h move (" + fmtPct(p.change24) + ") — chasing this is how beginners become exit liquidity.");
+  if (p.safety) {
+    reasons.push((isSafetyVerified(p) ? "Safety verified: " : "Safety partially verified: ") +
+      "mint authority " + authorityText(p.safety.mintKnown, p.safety.mintActive) +
+      ", freeze authority " + authorityText(p.safety.freezeKnown, p.safety.freezeActive) +
+      (p.safety.top10 != null ? ", top-10 holders " + p.safety.top10.toFixed(1) + "%" : ", top-10 holders unknown") +
+      ", honeypot " + (p.safety.honeypot === "yes" ? "YES" : p.safety.honeypot === "no" ? "no" : "unknown") + "." +
+      (isSafetyVerified(p) ? "" : " Unknown fields are not treated as safe."));
+  } else if (state.mode !== "sample") {
+    reasons.push("Authority/holders not yet verified — open Token details or run “Verify top candidates” before trusting a Watch.");
+  }
+  reasons.push(gtMissing ? "No GT score published by CoinGecko — scored neutral (7/15)." : "GT score " + Math.round(p.gtScore) + "/100 from CoinGecko.");
+
+  var flags = [];
+  if (isHoneypot(p)) flags.push(honeypotForced ? "Honeypot flagged by CoinGecko — verdict forced to Avoid." : "Honeypot flagged by CoinGecko.");
+  caps.forEach(function (c) {
+    flags.push(capped ? "Safety: " + c + " — verdict capped at Caution." : "Safety risk: " + c + ".");
+  });
+  if (p.reserve < 10000) flags.push("Critically thin liquidity — under $10k reserve.");
+  if (p.ageHours < 1) flags.push("Pool created less than an hour ago.");
+  if (absChg > 200) flags.push("24h price change beyond ±200% — parabolic / collapsing.");
+  if (p.fdv && p.reserve > 0 && p.fdv / p.reserve > 50) flags.push("FDV is " + Math.round(p.fdv / p.reserve) + "× the pool reserve — valuation rests on almost no real liquidity.");
+  if (turnover > 5) flags.push("Volume is " + turnover.toFixed(1) + "× the reserve in 24h — possible wash churn.");
+  if (p.buys != null && p.sells != null && (p.buys + p.sells) >= 20 && p.sells > p.buys * 2) flags.push("Sells outnumber buys more than 2:1 in 24h — distribution, not accumulation.");
+  if (verdict === "avoid" && p.reserve < 10000 && p.ageHours < 24) flags.push("Classic rug profile: brand-new pool with almost no liquidity.");
+  return { total: total, parts: { liq: liq, turn: turn, age: age, stab: stab, gt: gt, gtMissing: gtMissing, turnover: turnover }, verdict: verdict, rawVerdict: rawVerdict, capped: capped, honeypotForced: honeypotForced, reasons: reasons, flags: flags };
+}
+function scoredPools() {
+  var f = currentFilters();
+  var list = state.pools.filter(function (p) { return passFilters(p, f); })
+    .map(function (p) { return { pool: p, s: scorePool(p) }; });
+  var by = {
+    score: function (a, b) { return b.s.total - a.s.total; },
+    liquidity: function (a, b) { return b.pool.reserve - a.pool.reserve; },
+    volume: function (a, b) { return b.pool.volume24 - a.pool.volume24; },
+    newest: function (a, b) { return a.pool.ageHours - b.pool.ageHours; },
+    change: function (a, b) { return b.pool.change24 - a.pool.change24; }
+  };
+  list.sort(by[f.sort] || by.score);
+  return list;
+}
+
+/* ---------- illustrative sample fallback (fictional) ---------- */
+var SAMPLE_POOLS = [
+  { id: "sample-1", name: "SolarPup / SOL", baseSymbol: "SPUP", quoteSymbol: "SOL", dex: "Raydium", price: 0.00482, change24: 6.4, reserve: 842000, volume24: 391000, fdv: 4820000, mcap: 3910000, ageHours: 1104, gtScore: 71, buys: 812, sells: 640, tokenAddress: "", poolAddress: "SamplePool11111111111111111111111111111111", safety: { mintActive: false, freezeActive: false, mintKnown: true, freezeKnown: true, honeypot: "no", top10: 18.2, holders: 4200 } },
+  { id: "sample-2", name: "MoonNoodle / SOL", baseSymbol: "MNDL", quoteSymbol: "SOL", dex: "Orca", price: 0.000137, change24: -18.2, reserve: 96500, volume24: 41200, fdv: 1370000, mcap: 890000, ageHours: 216, gtScore: 54, buys: 402, sells: 388, tokenAddress: "", poolAddress: "SamplePool22222222222222222222222222222222", safety: null },
+  { id: "sample-3", name: "TurboFrog / SOL", baseSymbol: "TFROG", quoteSymbol: "SOL", dex: "Pump.fun", price: 0.0000021, change24: 412, reserve: 7300, volume24: 68900, fdv: 2100000, mcap: null, ageHours: 0.6, gtScore: null, buys: 1930, sells: 1410, tokenAddress: "", poolAddress: "SamplePool33333333333333333333333333333333", safety: null },
+  { id: "sample-4", name: "QuietHarbor / USDC", baseSymbol: "QHBR", quoteSymbol: "USDC", dex: "Meteora", price: 1.84, change24: 1.8, reserve: 1240000, volume24: 96800, fdv: 18400000, mcap: 15200000, ageHours: 3168, gtScore: 83, buys: 210, sells: 196, tokenAddress: "", poolAddress: "SamplePool44444444444444444444444444444444", safety: { mintActive: false, freezeActive: false, mintKnown: true, freezeKnown: true, honeypot: "no", top10: 22.5, holders: 9800 } },
+  { id: "sample-5", name: "DegenDonut / SOL", baseSymbol: "DNUT", quoteSymbol: "SOL", dex: "Raydium", price: 0.00092, change24: -64, reserve: 21400, volume24: 152000, fdv: 920000, mcap: 410000, ageHours: 31, gtScore: 22, buys: 388, sells: 940, tokenAddress: "", poolAddress: "SamplePool55555555555555555555555555555555", safety: null },
+  { id: "sample-6", name: "PixelVoyager / SOL", baseSymbol: "PVYG", quoteSymbol: "SOL", dex: "Orca", price: 0.0631, change24: 12.7, reserve: 318000, volume24: 287000, fdv: 6310000, mcap: 5040000, ageHours: 504, gtScore: 66, buys: 655, sells: 590, tokenAddress: "", poolAddress: "SamplePool66666666666666666666666666666666", safety: { mintActive: true, freezeActive: false, mintKnown: true, freezeKnown: true, honeypot: "no", top10: 61.4, holders: 640 } },
+  { id: "sample-7", name: "GhostChainz / SOL", baseSymbol: "GHST", quoteSymbol: "SOL", dex: "Raydium", price: 0.000041, change24: -3.1, reserve: 47200, volume24: 640, fdv: 410000, mcap: 260000, ageHours: 1392, gtScore: 31, buys: 14, sells: 11, tokenAddress: "", poolAddress: "SamplePool77777777777777777777777777777777", safety: null },
+  { id: "sample-8", name: "RocketRaccoon / SOL", baseSymbol: "RRAC", quoteSymbol: "SOL", dex: "Pump.fun", price: 0.000318, change24: 88.5, reserve: 58900, volume24: 402000, fdv: 3180000, mcap: null, ageHours: 5.2, gtScore: null, buys: 2210, sells: 1750, tokenAddress: "", poolAddress: "SamplePool88888888888888888888888888888888", safety: null }
+];
+
+/* ---------- fetch with timeout ---------- */
+function fetchJson(url, headers) {
+  var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, FETCH_TIMEOUT_MS) : null;
+  var opts = { headers: headers || { "accept": "application/json" } };
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(url, opts).then(function (res) {
+    if (timer) clearTimeout(timer);
+    if (res.status === 401 || res.status === 403) { var e1 = new Error("CoinGecko rejected the request (HTTP " + res.status + "). If you connected a Pro key, check it is valid and active."); e1.status = res.status; throw e1; }
+    if (res.status === 429) { var e2 = new Error("Rate limited by CoinGecko (HTTP 429). Wait a minute and refresh."); e2.status = 429; throw e2; }
+    if (!res.ok) { var e3 = new Error("CoinGecko request failed (HTTP " + res.status + ")."); e3.status = res.status; throw e3; }
+    return res.json();
+  }).catch(function (err) {
+    if (timer) clearTimeout(timer);
+    if (err && err.name === "AbortError") throw new Error("CoinGecko request timed out after " + (FETCH_TIMEOUT_MS / 1000) + "s — try Refresh.");
+    if (err instanceof TypeError) throw new Error("Network error reaching CoinGecko — check your connection and try Refresh.");
+    throw err;
+  });
+}
+function gtFetch(path) { return fetchJson(GT_BASE + path); }
+function proFetch(path, keyOverride) {
+  return fetchJson(PRO_BASE + path, { "x-cg-pro-api-key": keyOverride || state.key, "accept": "application/json" });
+}
+function includedMap(json) {
+  var map = {};
+  (json.included || []).forEach(function (item) { map[item.type + ":" + item.id] = item; });
+  return map;
+}
+function normalizePool(raw, inc) {
+  var a = raw.attributes || {}, rel = raw.relationships || {};
+  function lookup(r) { return r && r.data ? inc[r.data.type + ":" + r.data.id] : null; }
+  var base = lookup(rel.base_token), quote = lookup(rel.quote_token), dex = lookup(rel.dex);
+  var baseAttr = base ? base.attributes : {}, quoteAttr = quote ? quote.attributes : {};
+  var created = a.pool_created_at ? new Date(a.pool_created_at).getTime() : null;
+  var tx = (a.transactions && a.transactions.h24) || {};
+  var tokenAddress = baseAttr.address || "";
+  if (!tokenAddress && rel.base_token && rel.base_token.data) {
+    var bid = String(rel.base_token.data.id || "");
+    if (bid.indexOf("solana_") === 0) tokenAddress = bid.slice(7);
+  }
+  return {
+    id: raw.id,
+    name: a.name || ((baseAttr.symbol || "?") + " / " + (quoteAttr.symbol || "?")),
+    baseSymbol: baseAttr.symbol || "", quoteSymbol: quoteAttr.symbol || "",
+    dex: dex ? ((dex.attributes && dex.attributes.name) || dex.id) : "—",
+    price: a.base_token_price_usd != null ? Number(a.base_token_price_usd) : null,
+    change24: Number((a.price_change_percentage && a.price_change_percentage.h24) || 0),
+    reserve: Number(a.reserve_in_usd || 0),
+    volume24: Number((a.volume_usd && a.volume_usd.h24) || 0),
+    fdv: a.fdv_usd != null ? Number(a.fdv_usd) : null,
+    mcap: a.market_cap_usd != null ? Number(a.market_cap_usd) : null,
+    ageHours: created ? Math.max(0, (Date.now() - created) / 3600000) : 0,
+    gtScore: a.gt_score != null ? Number(a.gt_score) : null,
+    buys: tx.buys != null ? tx.buys : null, sells: tx.sells != null ? tx.sells : null,
+    tokenAddress: tokenAddress, poolAddress: a.address || "", safety: null
+  };
+}
+function dedupePools(pools) {
+  var seen = {}, out = [];
+  pools.forEach(function (p) {
+    var k = p.poolAddress || p.id;
+    if (!seen[k]) { seen[k] = true; out.push(p); }
+  });
+  return out;
+}
+function collectPages(promises) {
+  return Promise.allSettled(promises).then(function (results) {
+    var pools = [], errors = [];
+    results.forEach(function (r) {
+      if (r.status === "fulfilled") {
+        var inc = includedMap(r.value);
+        (r.value.data || []).forEach(function (raw) { pools.push(normalizePool(raw, inc)); });
+      } else errors.push(r.reason);
+    });
+    if (!pools.length && errors.length) throw errors[0];
+    return dedupePools(pools);
+  });
+}
+/* ---------- live pool cache (stale fallback, per-source TTL) ---------- */
+function cacheKey() { return (state.mode === "pro" ? "pro" : "public") + ":" + state.source; }
+function readCacheStore() {
+  try { var v = JSON.parse(localStorage.getItem(CACHE_STORAGE) || "{}"); return (v && typeof v === "object") ? v : {}; }
+  catch (e) { return {}; }
+}
+function writeCacheEntry(key, entry) {
+  try {
+    var store = readCacheStore();
+    store[key] = entry;
+    localStorage.setItem(CACHE_STORAGE, JSON.stringify(store));
+  } catch (e) { /* storage full/blocked: cache is best-effort */ }
+}
+function persistCurrentCache() {
+  if (state.mode === "sample" || state.stale || !state.pools.length || !state.lastLoadedAt) return;
+  writeCacheEntry(cacheKey(), {
+    ts: state.lastLoadedAt.getTime(), source: state.source,
+    mode: state.mode === "pro" ? "pro" : "public", pools: state.pools.slice(0, 80)
+  });
+}
+function findCacheEntry(exactOnly) {
+  var store = readCacheStore(), exact = store[cacheKey()];
+  if (exact && exact.pools && exact.pools.length) return exact;
+  if (exactOnly) return null;
+  var best = null;
+  Object.keys(store).forEach(function (k) {
+    var e = store[k];
+    if (e && e.pools && e.pools.length && (!best || e.ts > best.ts)) best = e;
+  });
+  return best;
+}
+function applyCachedEntry(entry, stale) {
+  var elapsedH = Math.max(0, (Date.now() - entry.ts) / 3600000);
+  state.pools = entry.pools.map(function (q) {
+    var copy = JSON.parse(JSON.stringify(q));
+    copy.ageHours = (copy.ageHours || 0) + elapsedH;
+    if (copy.safety && copy.tokenAddress && typeof safetyCache !== "undefined") safetyCache[copy.tokenAddress] = copy.safety;
+    return copy;
+  });
+  state.lastLoadedAt = new Date(entry.ts);
+  state.stale = !!stale;
+  state.staleAt = stale ? new Date(entry.ts) : null;
+  state.staleSource = entry.source || state.source;
+  applyModeUI(); renderPools(); renderShortlist(); renderSim();
+}
+function fmtClock(d) {
+  return d ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "—";
+}
+function loadPools(opts) {
+  opts = opts || {};
+  if (state.loading && state.loadPromise) return state.loadPromise;
+  var now = Date.now();
+  if (!opts.force) {
+    var fresh = findCacheEntry(true);
+    if (fresh && now - fresh.ts < CACHE_TTL_MS) {
+      if (state.mode === "sample") state.mode = state.key ? "pro" : "public";
+      state.lastError = "";
+      applyCachedEntry(fresh, false);
+      setFeedStatus("ok", "Live data (cached scan from " + fmtClock(new Date(fresh.ts)) + ") · Data by CoinGecko · " + fresh.pools.length + " pools scanned");
+      return Promise.resolve(state.pools);
+    }
+  } else if (!opts.bypassDebounce && state.pools.length && state.mode !== "sample" && !state.stale &&
+             now - state.lastFetchAt < REFRESH_DEBOUNCE_MS) {
+    setFeedStatus("warn", "Just refreshed — showing the scan from " + fmtClock(state.lastLoadedAt) + ". Wait a few seconds before refreshing again (rate-limit friendly).");
+    return Promise.resolve(state.pools);
+  }
+  var seq = ++state.loadSeq;
+  state.loading = true;
+  state.lastFetchAt = now;
+  setFeedStatus("loading", state.mode === "pro" ? "Fetching live pools from CoinGecko Pro…" : "Fetching live pools from CoinGecko…");
+  var f = currentFilters(), job;
+  if (state.mode === "pro" && state.source === "top") {
+    var since = Math.floor((Date.now() - f.maxAgeH * 3600000) / 1000);
+    var mk = function (page, withAge) {
+      return proFetch("/onchain/pools/megafilter?page=" + page + "&networks=solana&include=base_token,quote_token,dex&sort=h24_volume_usd_desc"
+        + "&reserve_in_usd_min=" + f.minLiq + "&h24_volume_usd_min=" + f.minVol
+        + (withAge && f.maxAgeH < 87600 ? "&pool_created_at_min=" + since : ""));
+    };
+    job = collectPages([mk(1, true), mk(2, true), mk(3, true)]).catch(function () {
+      return collectPages([mk(1, false), mk(2, false), mk(3, false)]);
+    });
+  } else if (state.mode === "pro") {
+    var srcPath = state.source === "new" ? "new_pools" : "trending_pools";
+    job = collectPages([1, 2].map(function (page) {
+      return proFetch("/onchain/networks/solana/" + srcPath + "?include=base_token,quote_token,dex&page=" + page);
+    }));
+  } else {
+    var pubPath = state.source === "new" ? "new_pools" : (state.source === "top" ? "pools" : "trending_pools");
+    var pages = state.source === "top" ? [1, 2, 3] : [1, 2];
+    job = collectPages(pages.map(function (page) {
+      return gtFetch("/networks/solana/" + pubPath + "?include=base_token,quote_token,dex&page=" + page);
+    }));
+  }
+  state.loadPromise = job.then(function (pools) {
+    if (seq !== state.loadSeq) return null;
+    state.loading = false; state.loadPromise = null;
+    if (state.mode === "sample") state.mode = state.key ? "pro" : "public";
+    state.pools = pools;
+    state.lastLoadedAt = new Date(); state.lastError = "";
+    state.stale = false; state.staleAt = null;
+    persistCurrentCache();
+    applyModeUI(); renderPools(); renderShortlist(); renderSim();
+    setFeedStatus("ok", "Live data loaded · Data by CoinGecko · " + fmtClock(state.lastLoadedAt) + " · " + pools.length + " pools scanned");
+    maybeAutoVerify();
+    return pools;
+  }).catch(function (err) {
+    if (seq !== state.loadSeq) return null;
+    state.loading = false; state.loadPromise = null; state.lastError = err.message;
+    if ((err.status === 401 || err.status === 403) && state.mode === "pro") {
+      state.key = ""; try { sessionStorage.removeItem(KEY_STORAGE); } catch (e) {}
+      state.mode = "public";
+      setKeyStatus("err", err.message + " The stored key was removed; showing public live data instead.");
+      applyModeUI();
+      return loadPools({ force: true, bypassDebounce: true });
+    }
+    var cached = findCacheEntry(false);
+    if (cached) {
+      if (state.mode === "sample") state.mode = state.key ? "pro" : "public";
+      applyCachedEntry(cached, true);
+      setFeedStatus("err", err.message + " Showing stale live data — last updated " + fmtClock(new Date(cached.ts)) + ". Hit Refresh to retry.");
+      return state.pools;
+    }
+    state.mode = "sample";
+    state.stale = false; state.staleAt = null;
+    state.pools = SAMPLE_POOLS.slice();
+    applyModeUI(); renderPools(); renderShortlist(); renderSim();
+    setFeedStatus("err", err.message + " No cached live scan yet, so illustrative sample pools are shown until live data loads — hit Refresh to retry.");
+    return null;
+  });
+  return state.loadPromise;
+}
+</script>
+<script>
+"use strict";
+/* ---------- mode UI + rendering ---------- */
+function setFeedStatus(kind, msg) {
+  var el = $("feedStatus");
+  el.className = "status-line " + (kind === "loading" ? "" : kind);
+  el.innerHTML = kind === "loading" ? '<span class="spinner" aria-hidden="true"></span> ' + esc(msg) : esc(msg);
+}
+function setKeyStatus(kind, msg) { var el = $("keyStatus"); el.className = "status-line " + kind; el.textContent = msg; }
+function applyModeUI() {
+  var pill = $("modePill"), banner = $("modeBanner");
+  pill.classList.toggle("live", state.mode !== "sample" && !state.stale);
+  $("modePillText").textContent = state.stale ? "Stale live · " + fmtClock(state.staleAt)
+    : state.mode === "pro" ? "Live · CoinGecko Pro"
+    : state.mode === "public" ? "Live · CoinGecko" : "Sample fallback";
+  $("topTabBtn").textContent = state.mode === "pro" ? "Megafilter scan" : "Top pools";
+  var count = state.pools.length, when = fmtClock(state.lastLoadedAt);
+  if (state.stale) {
+    banner.className = "banner stale";
+    $("modeBannerText").innerHTML = "Stale live data — CoinGecko could not be reached" + (state.lastError ? " (" + esc(state.lastError) + ")" : "") +
+      ". Showing the last successful scan: <strong>" + count + " pools, last updated " + when + "</strong> (" + esc(state.staleSource) + "). Prices may have moved — hit Refresh to retry. <strong>Data by CoinGecko.</strong>";
+  } else if (state.mode === "pro") {
+    banner.className = "banner live";
+    $("modeBannerText").innerHTML = count
+      ? "Live Pro mode: <strong>" + count + " pools</strong> from CoinGecko (megafilter / trending / new), scored locally · last updated <strong>" + when + "</strong>. Top candidates are auto-verified for authority, holders and honeypot. <strong>Data by CoinGecko.</strong>"
+      : "Live Pro mode: loading pools from CoinGecko… <strong>Data by CoinGecko.</strong>";
+  } else if (state.mode === "public") {
+    banner.className = "banner live";
+    $("modeBannerText").innerHTML = count
+      ? "Live mode: <strong>" + count + " real Solana pools</strong> from CoinGecko's GeckoTerminal API — no key needed · last updated <strong>" + when + "</strong>. Scores are computed locally; top candidates are auto-verified, and any unverified Watch is labelled as such. <strong>Data by CoinGecko.</strong>"
+      : "Live mode: loading real Solana pools from CoinGecko's GeckoTerminal API… <strong>Data by CoinGecko.</strong>";
+  } else {
+    banner.className = "banner sample";
+    $("modeBannerText").innerHTML = "Live CoinGecko data could not be loaded" + (state.lastError ? " (" + esc(state.lastError) + ")" : "") + " and no cached live scan exists yet, so you are viewing <strong>illustrative sample pools</strong> — fictional tokens demonstrating the method, not market data. Hit Refresh to retry live data.";
+  }
+  $("attributionLine").textContent = state.mode === "sample"
+    ? "Illustrative sample data (fictional) · live pool data by CoinGecko once the feed loads."
+    : state.stale
+      ? "Stale live pool data by CoinGecko · last updated " + when + " · scores computed locally by the published TailGuard formula."
+      : "Live pool data by CoinGecko · " + count + " pools · last updated " + when + " · scores computed locally by the published TailGuard formula.";
+}
+function safetyChips(p) {
+  if (p.safety) {
+    function authChip(label, known, active) {
+      if (!known) return '<span class="part-chip warn">' + label + ' unknown</span>';
+      return '<span class="part-chip ' + (active ? "bad" : "good") + '">' + label + ' ' + (active ? "LIVE" : "revoked") + '</span>';
+    }
+    return authChip("Mint", p.safety.mintKnown, p.safety.mintActive) +
+      authChip("Freeze", p.safety.freezeKnown, p.safety.freezeActive) +
+      (p.safety.top10 != null
+        ? '<span class="part-chip ' + (p.safety.top10 > 50 ? "bad" : "good") + '">Top-10 ' + p.safety.top10.toFixed(1) + '%</span>'
+        : '<span class="part-chip warn">Top-10 unknown</span>') +
+      (p.safety.honeypot === "yes" ? '<span class="part-chip bad">Honeypot YES</span>'
+        : p.safety.honeypot === "no" ? '<span class="part-chip good">Honeypot no</span>'
+        : '<span class="part-chip warn">Honeypot unknown</span>');
+  }
+  return '<span class="part-chip warn">Safety not verified</span>';
+}
+function deepLinks(p) {
+  if (state.mode === "sample" || !isSolanaAddr(p.tokenAddress)) return "";
+  var html = '<div class="link-row">' +
+    '<a href="https://solscan.io/token/' + encodeURIComponent(p.tokenAddress) + '" target="_blank" rel="noopener">Solscan token ↗</a>';
+  if (isSolanaAddr(p.poolAddress)) html += '<a href="https://www.geckoterminal.com/solana/pools/' + encodeURIComponent(p.poolAddress) + '" target="_blank" rel="noopener">GeckoTerminal pool ↗</a>';
+  html += '<button type="button" data-copy="' + esc(p.tokenAddress) + '">Copy mint</button></div>';
+  return html;
+}
+function bindCopyButtons(root) {
+  root.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      function done() { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy mint"; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+      else {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+}
+function renderPools() {
+  var list = scoredPools();
+  var counts = { watch: 0, caution: 0, avoid: 0 }, scores = [];
+  list.forEach(function (it) { counts[it.s.verdict]++; scores.push(it.s.total); });
+  scores.sort(function (a, b) { return a - b; });
+  var median = !scores.length ? null
+    : (scores.length % 2 ? scores[Math.floor(scores.length / 2)]
+      : Math.round((scores[scores.length / 2 - 1] + scores[scores.length / 2]) / 2));
+  $("sumTotal").textContent = list.length;
+  $("sumWatch").textContent = counts.watch;
+  $("sumCaution").textContent = counts.caution;
+  $("sumAvoid").textContent = counts.avoid;
+  $("sumMedian").textContent = median == null ? "—" : median + "/100";
+  $("filterCount").textContent = list.length + " of " + state.pools.length + " pools pass filters" +
+    (state.stale ? " · stale scan from " + fmtClock(state.staleAt) : state.mode === "sample" ? " · illustrative sample" : " · live, updated " + fmtClock(state.lastLoadedAt));
+  var grid = $("poolGrid");
+  grid.innerHTML = "";
+  $("poolEmpty").hidden = list.length > 0;
+  if (!list.length && state.mode === "sample") {
+    $("poolEmptyTitle").textContent = "No sample pools match these filters";
+    $("poolEmptyText").textContent = "The illustrative sample set is small — try lowering the minimums, widening the age, or clearing the search.";
+  } else {
+    $("poolEmptyTitle").textContent = "No pools match these filters";
+    $("poolEmptyText").textContent = "Try lowering the minimum liquidity or volume, widening the maximum pool age, or clearing the search.";
+  }
+  list.slice(0, RENDER_LIMIT).forEach(function (item) { grid.appendChild(poolCard(item.pool, item.s)); });
+  if (list.length > RENDER_LIMIT) {
+    var note = document.createElement("p");
+    note.className = "hint"; note.style.marginTop = "12px";
+    note.textContent = "Showing the top " + RENDER_LIMIT + " of " + list.length + " matching pools — tighten filters or search to narrow the scan.";
+    grid.parentNode.insertBefore(note, grid.nextSibling);
+    setTimeout(function () { if (note.parentNode) note.parentNode.removeChild(note); }, 60000);
+    note.id = "renderLimitNote";
+    var old = document.querySelectorAll("#renderLimitNote");
+    if (old.length > 1) old[0].parentNode.removeChild(old[0]);
+  }
+}
+function poolCard(p, s) {
+  var card = document.createElement("article");
+  card.className = "card pool-card";
+  var parts = s.parts;
+  var topReasons = s.reasons.slice(0, 3), restReasons = s.reasons.slice(3);
+  card.innerHTML =
+    '<div class="pool-top"><div class="pool-id">' +
+      '<div class="pool-name">' + esc(p.name) + '</div>' +
+      '<div class="pool-meta">' + esc(p.dex) + ' · Solana · pool age ' + fmtAge(p.ageHours) + (state.mode === "sample" ? ' · <span style="color:var(--amber)">sample</span>' : '') + '</div>' +
+    '</div><span class="badge ' + s.verdict + '">' + badgeText(p, s) + '</span></div>' +
+    '<div class="score-row"><div class="score-num">' + s.total + '<small>/100</small></div>' +
+    '<div class="score-bar" role="img" aria-label="TailGuard score ' + s.total + ' out of 100"><div class="score-fill" style="width:' + s.total + '%"></div></div></div>' +
+    '<div class="parts">' +
+      '<span class="part-chip">Liquidity ' + parts.liq + '/30</span>' +
+      '<span class="part-chip">Turnover ' + parts.turn + '/20</span>' +
+      '<span class="part-chip">Age ' + parts.age + '/20</span>' +
+      '<span class="part-chip">Stability ' + parts.stab + '/15</span>' +
+      '<span class="part-chip">GT ' + parts.gt + '/15' + (parts.gtMissing ? " (neutral)" : "") + '</span>' +
+      safetyChips(p) +
+    '</div>' +
+    '<div class="metrics">' +
+      '<div class="m"><span>Price</span><b>' + fmtPrice(p.price) + '</b></div>' +
+      '<div class="m"><span>24h change</span><b class="' + (p.change24 >= 0 ? "pos" : "neg") + '">' + fmtPct(p.change24) + '</b></div>' +
+      '<div class="m"><span>Liquidity / reserve</span><b>' + fmtUsd(p.reserve) + '</b></div>' +
+      '<div class="m"><span>24h volume</span><b>' + fmtUsd(p.volume24) + '</b></div>' +
+      '<div class="m"><span>FDV</span><b>' + fmtUsd(p.fdv) + '</b></div>' +
+      '<div class="m"><span>Market cap</span><b>' + fmtUsd(p.mcap) + '</b></div>' +
+      '<div class="m"><span>GT score</span><b>' + (p.gtScore == null ? "—" : Math.round(p.gtScore) + "/100") + '</b></div>' +
+      '<div class="m"><span>Buys / sells 24h</span><b>' + (p.buys == null ? "—" : p.buys + " / " + p.sells) + '</b></div>' +
+    '</div>' +
+    (s.flags.length ? '<div class="flags">' + s.flags.map(function (fl) { return '<div class="flag">⚠ ' + esc(fl) + '</div>'; }).join("") + '</div>' : '') +
+    '<ul class="reasons">' + topReasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>' +
+    (restReasons.length ? '<details class="more"><summary>Why this verdict? (' + restReasons.length + ' more reasons)</summary><ul class="reasons">' + restReasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul></details>' : '') +
+    deepLinks(p) +
+    '<div class="pool-actions">' +
+      '<button class="btn small" type="button" data-act="details">Token details</button>' +
+      '<button class="btn small" type="button" data-act="log">Log verdict</button>' +
+      '<button class="btn small" type="button" data-act="sim">+ Simulate</button>' +
+    '</div>';
+  card.querySelector('[data-act="details"]').addEventListener("click", function () { openDrawer(p); });
+  card.querySelector('[data-act="log"]').addEventListener("click", function () { addLogEntry(p, scorePool(p)); });
+  card.querySelector('[data-act="sim"]').addEventListener("click", function () { addToSim(p, scorePool(p), this); });
+  bindCopyButtons(card);
+  return card;
+}
+
+/* ---------- token info / safety verification ---------- */
+function authorityState(attrs, field) {
+  /* null (or "no"/"none"/"null") means the authority is revoked — that is
+     the safe state, NOT "not reported". Only a missing field is unknown. */
+  if (!Object.prototype.hasOwnProperty.call(attrs, field)) return { known: false, active: false, label: "Unknown (not reported)" };
+  var v = attrs[field];
+  if (v === null || v === undefined || v === false) return { known: true, active: false, label: "Revoked / none" };
+  var s = String(v).trim();
+  var low = s.toLowerCase();
+  if (s === "" || low === "null" || low === "no" || low === "none" || low === "false") return { known: true, active: false, label: "Revoked / none" };
+  if (low === "yes" || low === "true") return { known: true, active: true, label: "Active" };
+  return { known: true, active: true, label: "Active · " + s };
+}
+var safetyCache = {};
+function fetchTokenSafety(p) {
+  if (!isSolanaAddr(p.tokenAddress)) return Promise.reject(new Error("No valid token address for this pool."));
+  if (safetyCache[p.tokenAddress]) { applySafety(p, safetyCache[p.tokenAddress]); return Promise.resolve(p.safety); }
+  var job = state.mode === "pro"
+    ? proFetch("/onchain/networks/solana/tokens/" + encodeURIComponent(p.tokenAddress) + "/info")
+    : gtFetch("/networks/solana/tokens/" + encodeURIComponent(p.tokenAddress) + "/info");
+  return job.then(function (json) {
+    var a = (json.data && json.data.attributes) || {};
+    var holders = a.holders || {}, dist = holders.distribution_percentage || {};
+    var mint = authorityState(a, "mint_authority"), freeze = authorityState(a, "freeze_authority");
+    var hpRaw = a.is_honeypot;
+    var honeypot = (hpRaw === true || String(hpRaw).toLowerCase() === "yes" || String(hpRaw).toLowerCase() === "true") ? "yes"
+      : (hpRaw === false || String(hpRaw).toLowerCase() === "no" || String(hpRaw).toLowerCase() === "false") ? "no"
+      : "unknown";
+    var safety = {
+      mintActive: mint.active, freezeActive: freeze.active,
+      mintKnown: mint.known, freezeKnown: freeze.known,
+      mintLabel: mint.label, freezeLabel: freeze.label,
+      top10: dist.top_10 != null ? Number(dist.top_10) : null,
+      holders: holders.count != null ? Number(holders.count) : null,
+      gtScore: a.gt_score != null ? Number(a.gt_score) : null,
+      decimals: a.decimals != null ? a.decimals : null,
+      description: a.description ? String(a.description).slice(0, 400) : "",
+      honeypot: honeypot
+    };
+    safetyCache[p.tokenAddress] = safety;
+    applySafety(p, safety);
+    return safety;
+  });
+}
+function applySafety(p, safety) {
+  if (safety.mintKnown === undefined) safety.mintKnown = !!safety.mintLabel;
+  if (safety.freezeKnown === undefined) safety.freezeKnown = !!safety.freezeLabel;
+  if (!safety.honeypot) safety.honeypot = "unknown";
+  p.safety = safety;
+  if ((p.gtScore == null || isNaN(p.gtScore)) && safety.gtScore != null) p.gtScore = safety.gtScore;
+  /* share with any other loaded pool of the same token */
+  state.pools.forEach(function (q) {
+    if (q.tokenAddress && q.tokenAddress === p.tokenAddress) {
+      q.safety = safety;
+      if ((q.gtScore == null || isNaN(q.gtScore)) && safety.gtScore != null) q.gtScore = safety.gtScore;
+    }
+  });
+}
+var safetyAttempted = {};
+function verifyCandidates(items) {
+  var chain = Promise.resolve(), ok = 0, failed = 0, capped = 0, forced = 0, incomplete = 0, firstError = "";
+  items.forEach(function (it) {
+    chain = chain.then(function () {
+      safetyAttempted[it.pool.tokenAddress] = true;
+      return fetchTokenSafety(it.pool).then(function () {
+        ok++;
+        var sc = scorePool(it.pool);
+        if (!isSafetyVerified(it.pool)) incomplete++;
+        if (sc.capped) capped++;
+        if (sc.honeypotForced) forced++;
+      }).catch(function (err) {
+        failed++;
+        if (!firstError) firstError = err.message;
+      });
+    }).then(function () { return new Promise(function (r) { setTimeout(r, 400); }); });
+  });
+  return chain.then(function () {
+    renderPools(); renderShortlist(); persistCurrentCache();
+    return { ok: ok, failed: failed, capped: capped, forced: forced, incomplete: incomplete, firstError: firstError, total: items.length };
+  });
+}
+function topUnverified(limit, skipAttempted) {
+  return scoredPools().slice()
+    .sort(function (a, b) { return b.s.total - a.s.total; })
+    .filter(function (it) {
+      return !it.pool.safety && isSolanaAddr(it.pool.tokenAddress) &&
+        !(skipAttempted && safetyAttempted[it.pool.tokenAddress]);
+    }).slice(0, limit);
+}
+function verifyTopCandidates() {
+  if (state.mode === "sample") { setFeedStatus("warn", "Safety verification needs live data — sample pools are fictional."); return; }
+  var list = topUnverified(5, false);
+  if (!list.length) { setFeedStatus("ok", "Top candidates already fully verified."); return; }
+  setFeedStatus("loading", "Verifying authority, holders and honeypot for " + list.length + " top candidates…");
+  verifyCandidates(list).then(function (r) {
+    var msg = "Verified " + r.ok + " of " + r.total + " candidates" +
+      (r.failed ? " (" + r.failed + " failed" + (r.firstError ? ": " + r.firstError : "") + ")" : "") +
+      (r.capped ? " — " + r.capped + " verdict(s) capped at Caution" : "") +
+      (r.forced ? " — " + r.forced + " forced to Avoid (honeypot)" : "") +
+      (r.incomplete ? " — " + r.incomplete + " still have unknown safety fields (not treated as safe)" : "") +
+      (!r.capped && !r.forced && r.ok ? " — no safety caps triggered." : ".");
+    setFeedStatus(r.failed || r.capped || r.forced ? "warn" : "ok", msg);
+  });
+}
+function maybeAutoVerify() {
+  if (state.mode === "sample" || state.stale) return;
+  if (Date.now() - state.autoVerifyAt < AUTO_VERIFY_COOLDOWN_MS) return;
+  var list = topUnverified(3, true);
+  if (!list.length) return;
+  state.autoVerifyAt = Date.now();
+  setFeedStatus("loading", "Live data loaded · auto-verifying top " + list.length + " candidates (authority, holders, honeypot)…");
+  verifyCandidates(list).then(function (r) {
+    setFeedStatus(r.failed || r.capped || r.forced ? "warn" : "ok",
+      "Live data loaded · Data by CoinGecko · " + fmtClock(state.lastLoadedAt) + " · " + state.pools.length + " pools scanned · auto-verified " +
+      r.ok + "/" + r.total + (r.failed ? " (" + r.failed + " failed)" : "") +
+      (r.capped ? " · " + r.capped + " capped at Caution" : "") +
+      (r.forced ? " · " + r.forced + " honeypot → Avoid" : "") +
+      (r.incomplete ? " · " + r.incomplete + " with unknown safety fields" : ""));
+  });
+}
+
+/* ---------- drawer ---------- */
+var lastFocus = null, drawerPool = null;
+function openDrawer(p) {
+  lastFocus = document.activeElement;
+  drawerPool = p;
+  renderDrawer(p);
+  $("drawer").hidden = false;
+  document.body.classList.add("drawer-open");
+  $("drawerClose").focus();
+  if (state.mode === "sample" || p.safety || !isSolanaAddr(p.tokenAddress)) return;
+  fetchTokenSafety(p).then(function () {
+    renderPools(); renderShortlist(); persistCurrentCache();
+    if (drawerPool === p && !$("drawer").hidden) renderDrawer(p);
+  }).catch(function (err) {
+    var box = $("drawerLive");
+    if (box && drawerPool === p) box.innerHTML = '<p class="status-line err" style="margin-top:14px">' + esc(err.message) + '</p>';
+  });
+}
+function renderDrawer(p) {
+  var s = scorePool(p);
+  $("drawerTitle").textContent = p.name;
+  $("drawerSub").textContent = "TailGuard score " + s.total + "/100 · " + badgeText(p, s) + " · " + p.dex + " on Solana";
+  var body = $("drawerBody");
+  var safetyHtml;
+  if (p.safety) {
+    var sf = p.safety;
+    safetyHtml =
+      '<h3 style="font-family:var(--font-d);margin:20px 0 4px;font-size:1rem">Safety checks · Data by CoinGecko</h3>' +
+      '<div class="parts" style="margin:8px 0">' + safetyChips(p) + '</div>' +
+      '<div class="kv"><span>Mint authority</span><b class="' + (!sf.mintKnown ? "" : sf.mintActive ? "bad" : "good") + '">' + esc(sf.mintKnown ? (sf.mintLabel || (sf.mintActive ? "Active" : "Revoked / none")) : "Unknown (not reported)") + '</b></div>' +
+      '<div class="kv"><span>Freeze authority</span><b class="' + (!sf.freezeKnown ? "" : sf.freezeActive ? "bad" : "good") + '">' + esc(sf.freezeKnown ? (sf.freezeLabel || (sf.freezeActive ? "Active" : "Revoked / none")) : "Unknown (not reported)") + '</b></div>' +
+      '<div class="kv"><span>Honeypot (is_honeypot)</span><b class="' + (sf.honeypot === "yes" ? "bad" : sf.honeypot === "no" ? "good" : "") + '">' + (sf.honeypot === "yes" ? "YES — verdict forced to Avoid" : sf.honeypot === "no" ? "No" : "Unknown (not reported)") + '</b></div>' +
+      '<div class="kv"><span>Holders</span><b>' + (sf.holders != null ? sf.holders.toLocaleString("en-US") : "Unknown") + '</b></div>' +
+      '<div class="kv"><span>Top 10 holders own</span><b class="' + (sf.top10 != null && sf.top10 > 50 ? "bad" : "") + '">' + (sf.top10 != null ? sf.top10.toFixed(1) + "%" : "Unknown") + '</b></div>' +
+      '<div class="kv"><span>GT score</span><b>' + (sf.gtScore != null ? Math.round(sf.gtScore) + "/100" : "Unknown") + '</b></div>' +
+      (sf.decimals != null ? '<div class="kv"><span>Decimals</span><b>' + esc(sf.decimals) + '</b></div>' : '') +
+      (sf.description ? '<p class="hint" style="margin-top:12px">' + esc(sf.description) + '</p>' : '') +
+      '<p class="hint">A live mint authority means new supply can still be created; a live freeze authority means your tokens can be frozen; top-10 above 50% means a few wallets can crash the price — any of these caps a Watch verdict at Caution, and a honeypot flag forces Avoid. “Unknown” means CoinGecko did not report the field; it is never treated as revoked/safe.</p>';
+  } else if (state.mode === "sample") {
+    safetyHtml = '<p class="hint" style="margin-top:14px">Sample pool — fictional, no on-chain record. In live mode this panel shows mint/freeze authority and holder concentration from CoinGecko.</p>';
+  } else {
+    safetyHtml = '<div id="drawerLive"><p class="hint" style="margin-top:14px"><span class="spinner" aria-hidden="true"></span> Loading mint/freeze authority and holder distribution from CoinGecko…</p></div>';
+  }
+  body.innerHTML =
+    '<div class="kv"><span>Pool address</span><b>' + esc(p.poolAddress || "—") + '</b></div>' +
+    '<div class="kv"><span>Base token</span><b>' + esc(p.baseSymbol || "—") + '</b></div>' +
+    '<div class="kv"><span>Token (mint) address</span><b>' + esc(p.tokenAddress || "—") + '</b></div>' +
+    '<div class="kv"><span>Price</span><b>' + fmtPrice(p.price) + '</b></div>' +
+    '<div class="kv"><span>24h change</span><b>' + fmtPct(p.change24) + '</b></div>' +
+    '<div class="kv"><span>Reserve</span><b>' + fmtUsd(p.reserve) + '</b></div>' +
+    '<div class="kv"><span>24h volume</span><b>' + fmtUsd(p.volume24) + '</b></div>' +
+    '<div class="kv"><span>FDV</span><b>' + fmtUsd(p.fdv) + '</b></div>' +
+    '<div class="kv"><span>Pool age</span><b>' + fmtAge(p.ageHours) + '</b></div>' +
+    (deepLinks(p) ? '<div style="margin-top:14px">' + deepLinks(p) + '</div>' : '') +
+    safetyHtml +
+    '<h3 style="font-family:var(--font-d);margin:20px 0 4px;font-size:1rem">Why this verdict</h3>' +
+    '<ul class="reasons">' + s.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join("") + '</ul>' +
+    (s.flags.length ? '<div class="flags" style="margin-top:10px">' + s.flags.map(function (fl) { return '<div class="flag">⚠ ' + esc(fl) + '</div>'; }).join("") + '</div>' : '');
+  bindCopyButtons(body);
+}
+function closeDrawer() {
+  $("drawer").hidden = true;
+  document.body.classList.remove("drawer-open");
+  drawerPool = null;
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("drawerClose").addEventListener("click", closeDrawer);
+$("drawerBackdrop").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", function (e) {
+  if ($("drawer").hidden) return;
+  if (e.key === "Escape") { closeDrawer(); return; }
+  if (e.key !== "Tab") return;
+  var focusables = Array.prototype.slice.call(
+    $("drawer").querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+  ).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+  if (!focusables.length) return;
+  var first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+</script>
+<script>
+"use strict";
+/* ---------- agent shortlist, rescan, digest ---------- */
+function shortlistData() {
+  var list = scoredPools().slice().sort(function (a, b) { return b.s.total - a.s.total; });
+  var watchAll = list.filter(function (it) { return it.s.verdict === "watch"; });
+  return {
+    watch: watchAll.filter(function (it) { return state.mode === "sample" || isSafetyVerified(it.pool); }).slice(0, 3),
+    watchUnverified: state.mode === "sample" ? 0 : watchAll.filter(function (it) { return !isSafetyVerified(it.pool); }).length,
+    avoid: list.filter(function (it) { return it.s.verdict === "avoid"; }).slice(-3).reverse(),
+    all: list
+  };
+}
+function renderShortlist() {
+  var d = shortlistData();
+  function item(it) {
+    return '<div class="shortlist-item"><div class="sl-main">' +
+      '<div class="sl-name">' + esc(it.pool.name) + '</div>' +
+      '<div class="sl-why">' + esc(it.s.reasons[0] || "") + '</div>' +
+      '<div class="parts" style="margin-top:6px">' + safetyChips(it.pool) + '</div></div>' +
+      '<span class="badge ' + it.s.verdict + '">' + badgeText(it.pool, it.s) + ' · ' + it.s.total + '</span></div>';
+  }
+  $("shortlistWatch").innerHTML = (d.watch.length ? d.watch.map(item).join("")
+    : '<p class="hint">No fully verified Watch pools in the current scan/filters. That is information too — a safety-first agent waits.</p>') +
+    (d.watchUnverified ? '<p class="hint">' + d.watchUnverified + ' Watch candidate(s) are still unverified and excluded above — run “Verify top candidates” to check authority, holders and honeypot.</p>' : '');
+  $("shortlistAvoid").innerHTML = d.avoid.length ? d.avoid.map(item).join("")
+    : '<p class="hint">No Avoid pools in the current scan/filters.</p>';
+}
+function snapshotScan() {
+  var snap = { ts: new Date().toISOString(), source: state.source, mode: state.mode, category: "live", pools: {} };
+  state.pools.forEach(function (p) {
+    var s = scorePool(p);
+    snap.pools[p.poolAddress || p.id] = { name: p.name, score: s.total, verdict: s.verdict, price: p.price };
+  });
+  return snap;
+}
+function setAgentStatus(kind, msg) { var el = $("agentStatus"); el.className = "status-line " + kind; el.textContent = msg; }
+var lastRescanChanges = [];
+$("rescanBtn").addEventListener("click", function () {
+  var prev = null;
+  try { prev = JSON.parse(localStorage.getItem(SCAN_STORAGE) || "null"); } catch (e) { prev = null; }
+  setAgentStatus("", "Rescanning live pools…");
+  loadPools({ force: true, bypassDebounce: true }).then(function () {
+    var box0 = $("rescanResults");
+    if (state.mode === "sample") {
+      box0.innerHTML = '<div class="warn-box amber">Rescan aborted: live data could not be loaded and only sample pools are available. Your saved live baseline was left untouched — sample data is never snapshotted over it.</div>';
+      setAgentStatus("err", "Rescan aborted (sample fallback). Baseline unchanged.");
+      return;
+    }
+    if (state.stale) {
+      box0.innerHTML = '<div class="warn-box amber">Rescan aborted: CoinGecko could not be reached, so the scan shown is stale (last updated ' + fmtClock(state.staleAt) + '). Your saved baseline was left untouched.</div>';
+      setAgentStatus("err", "Rescan aborted (stale data). Baseline unchanged.");
+      return;
+    }
+    if (prev && (prev.mode === "sample" || prev.category === "sample" || (prev.source && prev.source !== state.source))) {
+      prev = null;
+      setAgentStatus("warn", "Previous baseline was from a different mode/source and was discarded; saving a fresh live baseline.");
+    }
+    var now = snapshotScan();
+    var box = $("rescanResults");
+    lastRescanChanges = [];
+    if (!prev || !prev.pools || !Object.keys(prev.pools).length) {
+      box.innerHTML = '<div class="warn-box amber">Baseline saved (' + Object.keys(now.pools).length + ' pools). Rescan again later to see score/verdict changes against this snapshot.</div>';
+      setAgentStatus("ok", "Baseline scan saved.");
+    } else {
+      Object.keys(now.pools).forEach(function (k) {
+        var a = prev.pools[k], b = now.pools[k];
+        if (a && (a.score !== b.score || a.verdict !== b.verdict)) {
+          lastRescanChanges.push({ name: b.name, fromScore: a.score, toScore: b.score, fromVerdict: a.verdict, toVerdict: b.verdict });
+        }
+      });
+      lastRescanChanges.sort(function (x, y) { return Math.abs(y.toScore - y.fromScore) - Math.abs(x.toScore - x.fromScore); });
+      var when = new Date(prev.ts).toLocaleString();
+      if (!lastRescanChanges.length) {
+        box.innerHTML = '<div class="warn-box green">No score or verdict changes versus the scan from ' + esc(when) + ' for pools present in both scans.</div>';
+      } else {
+        box.innerHTML = '<h3 style="font-family:var(--font-d);margin:16px 0 4px;font-size:1rem">Changes since ' + esc(when) + '</h3>' +
+          lastRescanChanges.slice(0, 12).map(function (c) {
+            var cls = c.toScore < c.fromScore ? "neg" : "pos";
+            return '<div class="kv"><span>' + esc(c.name) + '</span><b class="' + cls + '">' + c.fromScore + ' → ' + c.toScore + ' · ' + verdictLabel(c.fromVerdict) + ' → ' + verdictLabel(c.toVerdict) + '</b></div>';
+          }).join("");
+      }
+      setAgentStatus("ok", "Rescan complete: " + lastRescanChanges.length + " changed pool(s) versus last scan. New baseline saved.");
+    }
+    try { localStorage.setItem(SCAN_STORAGE, JSON.stringify(now)); } catch (e) {}
+  });
+});
+function digestText() {
+  var d = shortlistData();
+  var counts = { watch: 0, caution: 0, avoid: 0 };
+  d.all.forEach(function (it) { counts[it.s.verdict]++; });
+  var lines = ["# TailGuard Agent — Scan Digest",
+    "Generated " + new Date().toLocaleString() + " · source: " + state.source + " · mode: " + state.mode +
+    (state.mode === "sample" ? " (ILLUSTRATIVE SAMPLE — not market data)" : state.stale ? " (STALE live data, last updated " + fmtClock(state.staleAt) + ", data by CoinGecko)" : " (live, data by CoinGecko)"),
+    "Pools matching filters: " + d.all.length + " · Watch " + counts.watch + " · Caution " + counts.caution + " · Avoid " + counts.avoid, ""];
+  lines.push("## Top Watch candidates (fully safety-verified only)");
+  if (d.watch.length) d.watch.forEach(function (it) {
+    lines.push("- " + it.pool.name + " — score " + it.s.total + "/100, reserve " + fmtUsd(it.pool.reserve) + ", age " + fmtAge(it.pool.ageHours) +
+      ", safety verified. " + (it.s.reasons[0] || ""));
+  }); else lines.push("- None fully verified in this scan. Wait for better setups.");
+  if (d.watchUnverified) lines.push("- (" + d.watchUnverified + " unverified Watch candidate(s) excluded until authority/holders/honeypot are checked.)");
+  lines.push("", "## Top Avoid — stay away");
+  if (d.avoid.length) d.avoid.forEach(function (it) {
+    lines.push("- " + it.pool.name + " — score " + it.s.total + "/100. " + (it.s.flags[0] || it.s.reasons[0] || ""));
+  }); else lines.push("- None in this scan.");
+  if (lastRescanChanges.length) {
+    lines.push("", "## Changes since last scan");
+    lastRescanChanges.slice(0, 12).forEach(function (c) {
+      lines.push("- " + c.name + ": " + c.fromScore + " → " + c.toScore + " (" + verdictLabel(c.fromVerdict) + " → " + verdictLabel(c.toVerdict) + ")");
+    });
+  }
+  lines.push("", "## Action plan",
+    "1. Verify authority/holders for any Watch candidate before trusting it.",
+    "2. Log your own verdict and reasoning.",
+    "3. Paper-trade in the simulator before risking real funds.",
+    "4. Rescan later; score/verdict drops are an early warning.",
+    "5. Never chase Avoid pools because they are pumping.", "",
+    "Data by CoinGecko. Not financial advice.");
+  return lines.join("\n");
+}
+function copyText(text, onOk, onErr) {
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(onOk, onErr);
+  else {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); onOk(); } catch (e) { onErr(); }
+    document.body.removeChild(ta);
+  }
+}
+function downloadText(filename, text) {
+  var blob = new Blob([text], { type: "text/markdown" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+}
+$("copyDigestBtn").addEventListener("click", function () {
+  copyText(digestText(), function () { setAgentStatus("ok", "Digest copied to clipboard."); },
+    function () { setAgentStatus("err", "Copy was blocked — use Download instead."); });
+});
+$("downloadDigestBtn").addEventListener("click", function () {
+  downloadText("tailguard-digest.md", digestText());
+  setAgentStatus("ok", "Downloaded tailguard-digest.md");
+});
+
+/* ---------- decision log (format preserved from v1) ---------- */
+var decisionLog = [];
+try { decisionLog = JSON.parse(localStorage.getItem(LOG_STORAGE) || "[]"); } catch (e) { decisionLog = []; }
+if (!Array.isArray(decisionLog)) decisionLog = [];
+function saveLog() {
+  try { localStorage.setItem(LOG_STORAGE, JSON.stringify(decisionLog)); }
+  catch (e) { setLogStatus("err", "Could not save to local storage (it may be blocked). Export a copy to keep your notes."); }
+}
+function setLogStatus(kind, msg) { var el = $("logStatus"); el.className = "status-line " + kind; el.textContent = msg; }
+function addLogEntry(p, s) {
+  decisionLog.unshift({
+    id: "log-" + Date.now() + "-" + Math.floor(Math.random() * 1e6),
+    ts: new Date().toISOString(), name: p.name, symbol: p.baseSymbol, dex: p.dex,
+    poolAddress: p.poolAddress, tokenAddress: p.tokenAddress,
+    agentScore: s.total, agentVerdict: s.verdict, verdict: s.verdict, note: "",
+    mode: state.mode === "sample" ? "sample" : "live"
+  });
+  saveLog(); renderLog();
+  setLogStatus("ok", "Logged “" + p.name + "” as " + verdictLabel(s.verdict) + " (score " + s.total + "). Add your own note below.");
+  document.getElementById("log").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderLog() {
+  var list = $("logList");
+  list.innerHTML = "";
+  $("logEmpty").hidden = decisionLog.length > 0;
+  decisionLog.forEach(function (entry) {
+    var item = document.createElement("div");
+    item.className = "log-item";
+    var when = new Date(entry.ts);
+    item.innerHTML =
+      '<div class="li-top"><span class="li-name">' + esc(entry.name) + '</span>' +
+      '<span class="badge ' + entry.verdict + '">' + verdictLabel(entry.verdict) + '</span>' +
+      '<span class="hint" style="margin:0">agent: ' + verdictLabel(entry.agentVerdict) + ' · ' + entry.agentScore + '/100' + (entry.mode === "sample" ? ' · sample pool' : '') + '</span>' +
+      '<time datetime="' + esc(entry.ts) + '">' + when.toLocaleDateString() + " " + when.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + '</time></div>' +
+      '<div class="li-row">' +
+        '<select aria-label="Your verdict for ' + esc(entry.name) + '">' +
+          '<option value="watch"' + (entry.verdict === "watch" ? " selected" : "") + '>Watch</option>' +
+          '<option value="caution"' + (entry.verdict === "caution" ? " selected" : "") + '>Caution</option>' +
+          '<option value="avoid"' + (entry.verdict === "avoid" ? " selected" : "") + '>Avoid</option></select>' +
+        '<textarea aria-label="Your note for ' + esc(entry.name) + '" placeholder="Why this verdict? e.g. waiting for holder count to grow, mint authority still live…">' + esc(entry.note || "") + '</textarea>' +
+        '<button class="icon-btn" type="button" aria-label="Remove log entry for ' + esc(entry.name) + '">✕</button></div>';
+    var sel = item.querySelector("select"), ta = item.querySelector("textarea"), badge = item.querySelector(".badge");
+    sel.addEventListener("change", function () {
+      entry.verdict = sel.value; badge.className = "badge " + sel.value; badge.textContent = verdictLabel(sel.value); saveLog();
+    });
+    ta.addEventListener("change", function () { entry.note = ta.value; saveLog(); });
+    item.querySelector(".icon-btn").addEventListener("click", function () {
+      decisionLog = decisionLog.filter(function (x) { return x.id !== entry.id; });
+      saveLog(); renderLog(); setLogStatus("ok", "Entry removed.");
+    });
+    list.appendChild(item);
+  });
+}
+function logSummaryText() {
+  if (!decisionLog.length) return "TailGuard decision log is empty.";
+  var lines = ["# TailGuard Agent — Decision Log", "Exported " + new Date().toLocaleString(), ""];
+  decisionLog.forEach(function (e) {
+    lines.push("## " + e.name + " — " + verdictLabel(e.verdict));
+    lines.push("- Logged: " + new Date(e.ts).toLocaleString());
+    lines.push("- Agent verdict: " + verdictLabel(e.agentVerdict) + " (TailGuard score " + e.agentScore + "/100)");
+    lines.push("- Pool: " + (e.poolAddress || "n/a") + " · DEX: " + (e.dex || "n/a") + (e.mode === "sample" ? " · illustrative sample pool" : ""));
+    lines.push("- Note: " + (e.note && e.note.trim() ? e.note.trim() : "(none)"), "");
+  });
+  lines.push("Data by CoinGecko. Not financial advice.");
+  return lines.join("\n");
+}
+$("copyLogBtn").addEventListener("click", function () {
+  copyText(logSummaryText(), function () { setLogStatus("ok", "Summary copied to clipboard."); },
+    function () { setLogStatus("err", "Copy was blocked — use Download instead."); });
+});
+$("downloadLogBtn").addEventListener("click", function () {
+  downloadText("tailguard-decision-log.md", logSummaryText());
+  setLogStatus("ok", "Downloaded tailguard-decision-log.md");
+});
+$("clearLogBtn").addEventListener("click", function () {
+  if (!decisionLog.length) { setLogStatus("warn", "The log is already empty."); return; }
+  decisionLog = []; saveLog(); renderLog(); setLogStatus("ok", "Decision log cleared.");
+});
+
+/* ---------- paper simulator (persisted, entry-price tracking) ---------- */
+var SIM_BUDGET = 1000, SIM_CAP = 40;
+var simItems = [];
+try { simItems = JSON.parse(localStorage.getItem(SIM_STORAGE) || "[]"); } catch (e) { simItems = []; }
+if (!Array.isArray(simItems)) simItems = [];
+function saveSim() { try { localStorage.setItem(SIM_STORAGE, JSON.stringify(simItems)); } catch (e) {} }
+function addToSim(p, s, btn) {
+  var key = (state.mode === "sample" ? "sample" : "live") + ":" + (p.poolAddress || p.id);
+  if (simItems.some(function (it) { return it.key === key; })) { setFeedStatus("warn", "“" + p.name + "” is already in the simulator."); return; }
+  simItems.push({ key: key, name: p.name, symbol: p.baseSymbol, verdict: s.verdict, score: s.total, weight: 10,
+    entryPrice: p.price, entryTs: new Date().toISOString(), poolAddress: p.poolAddress, tokenAddress: p.tokenAddress });
+  saveSim(); renderSim();
+  if (btn) { btn.textContent = "Added ✓"; setTimeout(function () { btn.textContent = "+ Simulate"; }, 1600); }
+}
+function currentPriceFor(it) {
+  var found = null;
+  state.pools.forEach(function (p) { if (p.poolAddress && p.poolAddress === it.poolAddress) found = p; });
+  return found ? found.price : null;
+}
+function renderSim() {
+  var list = $("simList");
+  list.innerHTML = "";
+  $("simEmpty").hidden = simItems.length > 0;
+  $("simSummary").hidden = simItems.length === 0;
+  simItems.forEach(function (it, idx) {
+    var cur = currentPriceFor(it);
+    var pnlPct = (cur != null && it.entryPrice) ? (cur / it.entryPrice - 1) * 100 : null;
+    var row = document.createElement("div");
+    row.className = "sim-row";
+    row.innerHTML =
+      '<div><div class="s-name">' + esc(it.name) + '</div>' +
+      '<span class="badge ' + it.verdict + '" style="font-size:.7rem;padding:3px 9px">' + verdictLabel(it.verdict) + ' · ' + it.score + '</span>' +
+      '<div class="hint" style="margin-top:4px">entry ' + fmtPrice(it.entryPrice) + (cur != null ? ' → now ' + fmtPrice(cur) : ' · not in current scan') + '</div></div>' +
+      '<div class="sim-slider"><label class="f-label" for="sim-w-' + idx + '" style="margin-bottom:2px">Weight — <span class="range-val">' + it.weight + '%</span> (cap ' + SIM_CAP + '%)</label>' +
+      '<input type="range" id="sim-w-' + idx + '" min="0" max="' + SIM_CAP + '" step="1" value="' + it.weight + '" /></div>' +
+      '<div class="s-amt">$' + Math.round(SIM_BUDGET * it.weight / 100) +
+      '<span class="' + (pnlPct == null ? "" : (pnlPct >= 0 ? "pos" : "neg")) + '">' + (pnlPct == null ? "P&L —" : "P&L " + fmtPct(pnlPct)) + '</span></div>' +
+      '<button class="icon-btn" type="button" aria-label="Remove ' + esc(it.name) + ' from simulator">✕</button>';
+    var slider = row.querySelector("input[type=range]");
+    slider.addEventListener("input", function () {
+      it.weight = Number(slider.value);
+      row.querySelector(".range-val").textContent = it.weight + "%";
+      row.querySelector(".s-amt").firstChild.textContent = "$" + Math.round(SIM_BUDGET * it.weight / 100);
+      saveSim(); renderSimSummary();
+    });
+    row.querySelector(".icon-btn").addEventListener("click", function () {
+      simItems = simItems.filter(function (x) { return x.key !== it.key; });
+      saveSim(); renderSim();
+    });
+    list.appendChild(row);
+  });
+  renderSimSummary();
+}
+function renderSimSummary() {
+  if (!simItems.length) return;
+  var totalWeight = 0, cautionWeight = 0, avoidItems = [], pnlUsd = 0, pnlKnown = false;
+  simItems.forEach(function (it) {
+    totalWeight += it.weight;
+    if (it.verdict === "caution") cautionWeight += it.weight;
+    if (it.verdict === "avoid") avoidItems.push(it);
+    var cur = currentPriceFor(it);
+    if (cur != null && it.entryPrice) { pnlUsd += SIM_BUDGET * it.weight / 100 * (cur / it.entryPrice - 1); pnlKnown = true; }
+  });
+  var allocated = Math.round(SIM_BUDGET * Math.min(totalWeight, 100) / 100);
+  $("simAllocated").textContent = "$" + allocated.toLocaleString("en-US") + " (" + totalWeight + "%)";
+  $("simCash").textContent = "$" + (SIM_BUDGET - allocated).toLocaleString("en-US") + " (" + Math.max(0, 100 - totalWeight) + "%)";
+  var pnlEl = $("simPnl");
+  pnlEl.textContent = pnlKnown ? (pnlUsd >= 0 ? "+" : "−") + "$" + Math.abs(pnlUsd).toFixed(2) + " (pools present in current scan)" : "— (rescan to price entries)";
+  pnlEl.className = pnlKnown ? (pnlUsd >= 0 ? "good" : "bad") : "";
+  var html = "";
+  if (avoidItems.length) html += '<div class="warn-box red">High risk: ' + avoidItems.map(function (i) { return esc(i.name); }).join(", ") + ' scored Avoid. A safety-first process would exclude these entirely.</div>';
+  if (totalWeight > 100) html += '<div class="warn-box red">Weights total ' + totalWeight + '% — over 100%. Reduce sliders until the allocation fits the $1,000 budget.</div>';
+  if (cautionWeight > 50) html += '<div class="warn-box amber">More than half of the allocated weight (' + cautionWeight + '%) sits in Caution pools. Consider shifting toward Watch pools or holding more cash.</div>';
+  simItems.forEach(function (it) {
+    if (it.weight >= SIM_CAP) html += '<div class="warn-box amber">“' + esc(it.name) + '” is at the ' + SIM_CAP + '% concentration cap — a single long-tail pool should never dominate a beginner portfolio.</div>';
+  });
+  if (!html) html = '<div class="warn-box green">Allocation is inside the guardrails: no Avoid pools, weights within budget, no single pool at the cap. Still paper only — real long-tail tokens can go to zero.</div>';
+  $("simWarnings").innerHTML = html;
+}
+
+/* ---------- wallet lookup (Pro) ---------- */
+$("walletBtn").addEventListener("click", function () {
+  var addr = $("walletInput").value.trim();
+  var status = $("walletStatus"), results = $("walletResults");
+  results.innerHTML = "";
+  if (!isSolanaAddr(addr)) {
+    status.className = "status-line err";
+    status.textContent = "That doesn't look like a Solana address (base58, 32–44 characters).";
+    return;
+  }
+  if (state.mode !== "pro") {
+    status.className = "status-line warn";
+    status.textContent = "Wallet lookup uses CoinGecko Pro — connect and validate a Pro key in the optional card above the agent shortlist. Nothing was sent anywhere. You can also view this address on Solscan: solscan.io/account/" + addr;
+    return;
+  }
+  status.className = "status-line";
+  status.innerHTML = '<span class="spinner" aria-hidden="true"></span> Fetching balances from CoinGecko…';
+  proFetch("/onchain/wallets/" + encodeURIComponent(addr) + "/balances?networks=solana")
+    .then(function (json) {
+      var rows = json.data || [];
+      if (!rows.length) {
+        status.className = "status-line warn";
+        status.textContent = "CoinGecko reports no token balances for this address on Solana.";
+        return;
+      }
+      var total = 0;
+      var html = '<h3 style="font-family:var(--font-d);margin:16px 0 4px;font-size:1rem">Token balances · Data by CoinGecko</h3>';
+      rows.forEach(function (r) {
+        var a = r.attributes || {};
+        var val = a.value_usd != null ? Number(a.value_usd)
+          : (a.balance != null && a.price_usd != null ? Number(a.balance) * Number(a.price_usd) : null);
+        if (val != null) total += val;
+        html += '<div class="wallet-row"><span class="w-sym">' + esc(a.symbol || "?") + ' <span style="color:var(--ink-3);font-weight:500">' + esc(a.name || "") + '</span></span>' +
+          '<span class="w-val">' + (val != null ? fmtUsd(val) : "—") + '<span>' + (a.balance != null ? Number(a.balance).toLocaleString("en-US", { maximumFractionDigits: 6 }) + " tokens" : "") + '</span></span></div>';
+      });
+      html += '<div class="kv" style="margin-top:6px"><span>Total value</span><b>' + fmtUsd(total) + '</b></div>';
+      results.innerHTML = html;
+      status.className = "status-line ok";
+      status.textContent = "Read-only lookup complete. No wallet was connected and nothing was signed.";
+    })
+    .catch(function (err) { status.className = "status-line err"; status.textContent = err.message; });
+});
+
+/* ---------- Pro key: validate with /ping before switching ---------- */
+$("saveKeyBtn").addEventListener("click", function () {
+  var key = $("apiKeyInput").value.trim();
+  if (!key) { setKeyStatus("err", "Paste a CoinGecko Pro API key first."); return; }
+  var btn = $("saveKeyBtn");
+  btn.disabled = true;
+  setKeyStatus("", "Validating key with CoinGecko /ping…");
+  proFetch("/ping", key).then(function () {
+    state.key = key;
+    try { sessionStorage.setItem(KEY_STORAGE, key); } catch (e) {}
+    state.mode = "pro";
+    $("apiKeyInput").value = "";
+    $("apiKeyInput").placeholder = "Key validated for this tab ✓";
+    applyModeUI();
+    setKeyStatus("ok", "Key validated. Pro mode on — megafilter and wallet lookup unlocked. Loading pools…");
+    return loadPools({ force: true, bypassDebounce: true });
+  }).catch(function (err) {
+    /* stay in whatever mode we were in; never switch to a broken Live */
+    setKeyStatus("err", "Key validation failed: " + err.message + " You remain in " + (state.mode === "pro" ? "Pro" : state.mode === "public" ? "public live" : "sample fallback") + " mode — nothing was stored.");
+  }).then(function () { btn.disabled = false; });
+});
+$("clearKeyBtn").addEventListener("click", function () {
+  state.key = "";
+  try { sessionStorage.removeItem(KEY_STORAGE); } catch (e) {}
+  if (state.mode === "pro") state.mode = "public";
+  $("apiKeyInput").value = "";
+  $("apiKeyInput").placeholder = "CG-…";
+  applyModeUI();
+  setKeyStatus("warn", "Key removed. Public live CoinGecko data remains available without a key.");
+  loadPools({ force: true, bypassDebounce: true });
+});
+
+/* ---------- controls wiring ---------- */
+function refreshFilterLabels() {
+  var f = currentFilters();
+  $("minLiqVal").textContent = f.minLiq === 0 ? "Any" : fmtUsd(f.minLiq);
+  $("minVolVal").textContent = f.minVol === 0 ? "Any" : fmtUsd(f.minVol);
+  $("maxAgeVal").textContent = AGE_LABELS[Number($("maxAge").value)];
+}
+function rerenderAll() { renderPools(); renderShortlist(); }
+["minLiq", "minVol", "maxAge"].forEach(function (id) {
+  $(id).addEventListener("input", function () { refreshFilterLabels(); rerenderAll(); });
+  $(id).addEventListener("change", function () {
+    refreshFilterLabels();
+    if (state.mode === "pro" && state.source === "top") loadPools({ force: true, bypassDebounce: true }); else rerenderAll();
+  });
+});
+$("searchInput").addEventListener("input", rerenderAll);
+$("sortSelect").addEventListener("change", rerenderAll);
+function saveSourceFilters() {
+  state.sourceFilters[state.source] = {
+    minLiq: Number($("minLiq").value), minVol: Number($("minVol").value), maxAge: Number($("maxAge").value)
+  };
+}
+function applySourceFilters(src) {
+  var f = state.sourceFilters[src] || SOURCE_DEFAULTS[src];
+  $("minLiq").value = f.minLiq; $("minVol").value = f.minVol; $("maxAge").value = f.maxAge;
+  refreshFilterLabels();
+}
+function resetFilters() {
+  state.sourceFilters[state.source] = JSON.parse(JSON.stringify(SOURCE_DEFAULTS[state.source]));
+  applySourceFilters(state.source);
+  $("searchInput").value = "";
+  $("sortSelect").value = "score";
+  if (state.mode === "pro" && state.source === "top") { loadPools({ force: true, bypassDebounce: true }); return; }
+  rerenderAll();
+  setFeedStatus("ok", "Filters reset for " + state.source + " (min liquidity " + fmtUsd(currentFilters().minLiq) + ", min volume " + fmtUsd(currentFilters().minVol) + ").");
+}
+document.querySelectorAll("[data-reset-filters]").forEach(function (btn) {
+  btn.addEventListener("click", resetFilters);
+});
+document.querySelectorAll("[data-source]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var next = btn.getAttribute("data-source");
+    if (next === state.source || state.loading) return;
+    saveSourceFilters();
+    state.source = next;
+    document.querySelectorAll("[data-source]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    applySourceFilters(next);
+    loadPools();
+  });
+});
+document.querySelectorAll("[data-risk]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    state.risk = btn.getAttribute("data-risk");
+    document.querySelectorAll("[data-risk]").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+    var th = THRESHOLDS[state.risk];
+    $("thWatch").textContent = th.watch;
+    $("thAvoid").textContent = th.avoid;
+    $("thCautionRange").textContent = th.avoid + "–" + (th.watch - 1);
+    rerenderAll();
+  });
+});
+$("refreshBtn").addEventListener("click", function () { loadPools({ force: true }); });
+$("verifyBtn").addEventListener("click", verifyTopCandidates);
+
+/* ---------- init ---------- */
+refreshFilterLabels();
+applyModeUI();
+renderLog();
+renderSim();
+if (state.mode === "pro") {
+  $("apiKeyInput").placeholder = "Key saved for this tab ✓";
+  setKeyStatus("ok", "A CoinGecko key from earlier in this tab session was restored; it will be re-checked on the first Pro request.");
+}
+loadPools();
+</script>
+</body>
+</html>
