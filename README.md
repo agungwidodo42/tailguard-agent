@@ -4,6 +4,14 @@ Safety-first screener for Solana long-tail liquidity pools, built for the Supert
 
 Most long-tail pools are traps: thin liquidity, wash volume, live mint authority, or a few wallets holding most of the supply. TailGuard turns CoinGecko onchain data into an explained **Watch / Caution / Avoid** decision with red flags, a decision log, and paper-allocation guardrails — before a trader apes.
 
+## Screenshots
+
+![TailGuard live Solana pool screening](screenshots/01-hero-live-pools.png)
+
+![Pool verdicts with red flags](screenshots/02-pool-verdicts-red-flags.png)
+
+![Agent shortlist and action plan](screenshots/03-agent-shortlist.png)
+
 ## What it does
 
 - Loads real Solana pools by default from CoinGecko's public GeckoTerminal API — no key needed to see live data.
